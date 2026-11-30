@@ -17,7 +17,7 @@ window.FOOTER_HTML = `
           <a href="https://www.linkedin.com/company/titanslab" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
             <i class="fa fa-linkedin"></i>
           </a>
-          <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+          <a href="https://www.youtube.com/@TitansLab0" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
             <i class="fa fa-youtube-play"></i>
           </a>
           <a href="https://siu.edu/" target="_blank" rel="noopener" aria-label="SIU Carbondale" title="SIU Carbondale">
