@@ -6,6 +6,17 @@
 <title>SplitMind — Privacy-Preserving Multimodal AI for Healthcare</title>
 <meta name="description" content="SplitMind: a NAIRR Pilot project at SIU developing privacy-preserving multimodal AI for medical visual question answering via U-shaped split learning and Question-Guided Token Pruning.">
 
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TITANS Lab · SIU School of Computing">
+<meta property="og:title" content="SplitMind — Privacy-Preserving Multimodal AI for Healthcare">
+<meta property="og:description" content="A NAIRR Pilot project (NAIRR260054) at Southern Illinois University developing privacy-preserving multimodal AI for medical visual question answering via U-shaped split learning and Question-Guided Token Pruning.">
+<!-- TODO: replace with the absolute URL of a 1200x630 preview image once the page is hosted -->
+<!-- <meta property="og:url" content="https://example.edu/splitmind/"> -->
+<!-- <meta property="og:image" content="https://example.edu/splitmind/og-preview.png"> -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SplitMind — Privacy-Preserving Multimodal AI for Healthcare">
+<meta name="twitter:description" content="NAIRR Pilot project at SIU: privacy-preserving multimodal AI for medical VQA via U-shaped split learning and Question-Guided Token Pruning.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1336,8 +1347,8 @@
       </div>
     </details>
 
-    <!-- LATEST: Month 3 report (expandable, open by default) -->
-    <details class="phase-detail is-latest" open>
+    <!-- EXPANDABLE: Month 3 report (click to reveal detail) -->
+    <details class="phase-detail">
       <summary class="phase-summary">
         <span class="pnum">Month 3 Report</span>
         <h3 class="ptitle">First accepted publication; multimodal work in development</h3>
@@ -1375,13 +1386,57 @@
       </div>
     </details>
 
-    <!-- COLLAPSED: planned future milestones -->
+    <!-- LATEST: Month 6 report (expandable, open by default) -->
+    <details class="phase-detail is-latest" open>
+      <summary class="phase-summary">
+        <span class="pnum">Month 6 Report</span>
+        <h3 class="ptitle">Paper presented at Healthcom; two studies in active development</h3>
+        <span class="pdates">Submitted · Nov 2026</span>
+        <span class="expand-icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="phase-body-inner">
+        <p>
+          Work under this allocation during the reporting period has produced one published paper and two
+          active research efforts. The schema-aware split learning paper was
+          <strong>presented at IEEE Healthcom 2026</strong>, held October 19&ndash;21, 2026 in New York City.
+          The framework converts heterogeneous survey structures into a shared natural-language
+          representation, allowing institutions with differently structured instruments to train a common
+          model while raw survey records remain on the client side.
+        </p>
+        <p>
+          The first study in progress is a <strong>privacy-preserving mental health monitoring system</strong>
+          that detects stress in real time from wearable sensor data, facial expressions, and voice. A
+          question-guided token pruning mechanism removes privacy-sensitive features before any data reaches
+          the server, and a split learning setup ensures that raw data never leaves the client device. As of
+          November 16, 2026, all experiments for this project are complete and were run entirely on NAIRR
+          resources. The manuscript is now being prepared for submission.
+        </p>
+        <p>
+          The second study examines <strong>how language fragmentation affects question-guided token
+          pruning</strong>. Tokenizer fragmentation varies across languages and can degrade the quality of
+          pruning decisions, so these experiments are designed to measure that effect and to develop methods
+          that improve pruning quality under fragmented tokenization. These experiments are currently running
+          on Delta.
+        </p>
+        <p>
+          <strong>No issues have been encountered to date.</strong> Jobs have scheduled and completed as
+          expected, the software environment has remained stable, and no allocation-related or technical
+          problems have required support intervention. To date,
+          <strong>2,050 of the 10,000 allocated units</strong> have been used. Usage is expected to increase
+          substantially over the remaining project period as the fragmentation study moves into full-scale
+          sweeps and the multimodal system is extended to additional distributed-training and privacy-attack
+          evaluations.
+        </p>
+        <ul class="deliverables">
+          <li class="is-done">Healthcom 2026 paper presented (New York City, Oct 19&ndash;21)</li>
+          <li class="is-done">Multimodal stress monitoring: all experiments complete on NAIRR resources</li>
+          <li class="is-pending">Multimodal stress monitoring: manuscript in preparation</li>
+          <li class="is-pending">Fragmentation-aware QG-TP: experiments running on Delta</li>
+        </ul>
+      </div>
+    </details>
 
-    <article class="phase-collapsed">
-      <span class="pnum">Month 6 Report</span>
-      <h3 class="ptitle">Representation-level privacy analysis</h3>
-      <span class="pdates">Planned · Nov 2026</span>
-    </article>
+    <!-- COLLAPSED: planned future milestones -->
 
     <article class="phase-collapsed">
       <span class="pnum">Month 9 Report</span>
@@ -1400,6 +1455,22 @@
     <p class="section-eyebrow" id="updates-label">Recent Activity</p>
     <h2 class="section-h" style="font-size:1.5rem;">Latest updates</h2>
 
+    <div class="update">
+      <div class="update-date">Nov 17, 2026</div>
+      <div class="update-body">Month 6 progress report submitted to the NAIRR Pilot. <strong>2,050</strong> of 10,000 allocated units used to date; no issues encountered.</div>
+    </div>
+    <div class="update">
+      <div class="update-date">Nov 16, 2026</div>
+      <div class="update-body">Multimodal stress monitoring study: all experiments complete on NAIRR resources. Manuscript in preparation.</div>
+    </div>
+    <div class="update">
+      <div class="update-date">Oct 21, 2026</div>
+      <div class="update-body">Paper presented at <strong>IEEE Healthcom 2026</strong> in New York City (Oct 19&ndash;21).</div>
+    </div>
+    <div class="update">
+      <div class="update-date">Sep 2026</div>
+      <div class="update-body">Fragmentation-aware question-guided token pruning study launched; experiments running on NCSA Delta.</div>
+    </div>
     <div class="update">
       <div class="update-date">Aug 19, 2026</div>
       <div class="update-body">Month 3 progress report submitted to the NAIRR Pilot.</div>
@@ -1438,13 +1509,13 @@
     <article class="pub-card">
       <div class="pub-header">
         <span class="pub-venue-tag">IEEE Healthcom 2026</span>
-        <span class="pub-status-tag">Accepted</span>
+        <span class="pub-status-tag">Presented</span>
       </div>
       <h3 class="pub-title">
         LLM-Based Schema-Aware Split Learning for Privacy-Preserving Mental Distress Prediction Across Heterogeneous Surveys
       </h3>
       <p class="pub-meta">
-        28th IEEE International Conference on E-health Networking, Application &amp; Services · New York City, NY, USA · 2026
+        28th IEEE International Conference on E-health Networking, Application &amp; Services · New York City, NY, USA · Presented October 19&ndash;21, 2026
       </p>
       <div class="pub-body">
         <p class="pub-abstract">
