@@ -12,7 +12,7 @@ window.EQUIPMENT = [
         "quantity": 1,
         "specs": {
           "CPU": "AMD Ryzen Threadripper PRO 7955WX (16C / 32T, up to 5.3 GHz)",
-          "RAM": "32 GB DDR5 ECC",
+          "RAM": "256 GB DDR5 ECC (8 × 32 GB Kingston DIMM, 5600 MHz / PC5-44800)",
           "GPU": "2 × NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB GDDR7 each)",
           "Storage": "4 TB NVMe SSD"
         },
@@ -28,15 +28,15 @@ window.EQUIPMENT = [
         "notes": "National high-performance computing resource for large-scale transformer training, adversarial privacy testing, and foundation model evaluation."
       },
       {
-        "name": "Dell OptiPlex 5090 Workstation",
-        "thumbnail": "dell-optiplex-5090.png",
+        "name": "Mac Studio (Z1U4)",
+        "thumbnail": "mac_studio.png",   // ← add the image to images/equipmentpic/, then uncomment
         "quantity": 2,
         "specs": {
-          "CPU": "Intel Core i7 (10th Generation)",
-          "RAM": "32 GB",
-          "Storage": "500 GB SSD"
+          "CPU": "Apple M5 Max (18-core CPU / 40-core GPU)",
+          "RAM": "128 GB unified memory",
+          "Storage": "1 TB SSD"
         },
-        "notes": "Software development, blockchain experimentation, and cybersecurity analysis."
+        "notes": "Software development, on-device model experimentation, and cybersecurity analysis."
       }
     ]
   },
