@@ -9,7 +9,15 @@
 // - tag:       optional short label ("Award", "Feature", "Grant", etc.)
 
 window.PRESS = [
-    {
+  {
+  "date": "November 30, 2026",
+  "title": "Dr. Khalil Receives $25,000 IEEE Computer Society Grant for AI Agent Security Lab",
+  "outlet": "SIU School of Computing",
+  "thumbnail": "agora.png",
+  "url": "https://soc.siu.edu/news/articles/agora-ai-agent-security.php",
+  "tag": "Grant"
+  },  
+  {
     "date": "August 19, 2026",
     "title": "SoC Faculty Awarded NSF I-Corps Grant to Advance AI Reliability Technology",
     "outlet": "SIU School of Computing",
