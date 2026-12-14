@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TITANS Lab — Preferred Publication Venues: 2027 Deadlines</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+  :root {
+    /* TITANS Lab palette */
+    --teal:        #538391;
+    --teal-dark:   #2f5a65;
+    --teal-darker: #1e4650;
+    --teal-mid:    #3e6975;
+    --mint:        #95D2B3;
+    --mint-light:  #b6dfc7;
+    --bg-pale:     #f4f9f7;
+    --bg-tint:     #e5eef1;
+    --bg-tint-2:   #f6fbfa;
+    --border:      #d5e4e8;
+    --intl-red:    #c94a4a;
+
+    /* Semantic */
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #f4f9f7;
+    --text: #1e4650;
+    --text-muted: #5a6d72;
+    --shadow-soft: rgba(83,131,145,0.10);
+    --shadow-med:  rgba(83,131,145,0.18);
+
+    --tier1-color: #b8860b;      /* rich mustard for gold-like accent */
+    --tier1-bg:    #fef8e0;
+    --tier1-border:#e8d97a;
+    --tier2-color: #2f5a65;      /* teal-darker for tier 2 */
+    --tier2-bg:    #dff0e6;
+    --tier2-border:#95D2B3;
+  }
+
+  [data-theme="dark"] {
+    --bg:            #101820;
+    --surface:       #182530;
+    --surface-hover: #21323e;
+    --border:        #2a3d48;
+    --text:          #e5eef1;
+    --text-muted:    #95a8ad;
+    --bg-pale:       #21323e;
+    --bg-tint:       #182530;
+    --bg-tint-2:     #21323e;
+    --shadow-soft:   rgba(0,0,0,0.25);
+    --shadow-med:    rgba(0,0,0,0.40);
+    --intl-red:      #ff8080;
+
+    --tier1-color: #ffd77a;
+    --tier1-bg:    rgba(232,217,122,0.16);
+    --tier1-border:rgba(232,217,122,0.35);
+    --tier2-color: #95D2B3;
+    --tier2-bg:    rgba(149,210,179,0.15);
+    --tier2-border:rgba(149,210,179,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 30px 24px 60px;
+    transition: background .25s ease, color .25s ease;
+  }
+
+  .container { max-width: 1360px; margin: 0 auto; }
+
+  .page-header-band {
+    background: linear-gradient(135deg, var(--bg-tint) 0%, var(--bg-tint-2) 100%);
+    border-bottom: 3px solid var(--mint);
+    padding: 24px 26px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+  .page-header-band h1 {
+    color: var(--teal-dark);
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin: 0 0 4px 0;
+  }
+  .page-header-band h1 .fa { color: var(--teal); margin-right: 10px; }
+  .page-header-band p {
+    color: var(--teal-mid);
+    font-size: 0.95rem;
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* Legend row */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-bottom: 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .legend-dot.red { background: var(--intl-red); }
+  .legend-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+  }
+  .legend-badge.t1 {
+    background: var(--tier1-bg);
+    color: var(--tier1-color);
+    border: 1px solid var(--tier1-border);
+  }
+  .legend-badge.t2 {
+    background: var(--tier2-bg);
+    color: var(--tier2-color);
+    border: 1px solid var(--tier2-border);
+  }
+
+  /* Controls bar */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin-bottom: 22px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow:
+      0 1px 3px rgba(47,90,101,0.04),
+      0 8px 22px -8px var(--shadow-soft);
+  }
+  .clock-box { display: flex; flex-direction: column; gap: 2px; }
+  .clock-label {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .clock {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+    font-variant-numeric: tabular-nums;
+  }
+  [data-theme="dark"] .clock { color: var(--mint); }
+
+  .jump-btn {
+    cursor: pointer;
+    border: none;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 9px 18px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 3px 8px rgba(47,90,101,0.25);
+  }
+  .jump-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(47,90,101,0.30); }
+  .jump-btn:active { transform: translateY(1px); }
+
+  .theme-btn {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--teal-dark);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 8px 14px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .theme-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--bg-tint); }
+  [data-theme="dark"] .theme-btn { color: var(--mint); }
+  [data-theme="dark"] .theme-btn:hover { color: #fff; background: var(--surface-hover); }
+
+  .controls-spacer { flex: 1 1 auto; }
+
+  .filter-group { display: flex; align-items: center; gap: 8px; }
+  .filter-label {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--bg-tint);
+    border-radius: 20px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .seg-btn {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--teal-mid);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.76rem;
+    padding: 6px 12px;
+    border-radius: 16px;
+    transition: background .2s, color .2s;
+    white-space: nowrap;
+  }
+  .seg-btn:hover { color: var(--teal-dark); }
+  .seg-btn.active {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(47,90,101,0.25);
+  }
+  [data-theme="dark"] .seg-btn { color: var(--text-muted); }
+  [data-theme="dark"] .seg-btn:hover { color: var(--text); }
+
+  /* Back-to-publications link */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    margin-bottom: 12px;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  .back-link:hover { color: var(--teal-mid); border-bottom-color: var(--mint); }
+
+  /* Table wrapper */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow:
+      0 1px 3px rgba(47,90,101,0.04),
+      0 8px 22px -8px var(--shadow-med);
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 960px; }
+
+  thead th {
+    background: linear-gradient(180deg, var(--bg-tint) 0%, var(--bg-tint-2) 100%);
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--teal-dark);
+    border-bottom: 2px solid var(--mint);
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  [data-theme="dark"] thead th { color: var(--mint); }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .2s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-hover); }
+
+  td {
+    padding: 14px 18px;
+    font-size: 0.88rem;
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .due-date {
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--teal-dark);
+    font-size: 0.86rem;
+  }
+  [data-theme="dark"] .due-date { color: var(--mint); }
+
+  .conf-name {
+    font-weight: 700;
+    color: var(--teal-darker);
+    font-size: 0.94rem;
+  }
+  [data-theme="dark"] .conf-name { color: var(--text); }
+  .conf-full {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  /* International styling */
+  .intl .conf-name { color: var(--intl-red); }
+  .intl-venue { color: var(--intl-red); font-weight: 600; }
+
+  /* Tier 1 highlight — mint tint (per palette) */
+  tr.tier1 td {
+    background: linear-gradient(90deg, rgba(149,210,179,0.18) 0%, rgba(149,210,179,0.06) 100%);
+  }
+  tr.tier1 .conf-name { font-weight: 800; font-size: 0.96rem; }
+  [data-theme="dark"] tr.tier1 td {
+    background: linear-gradient(90deg, rgba(149,210,179,0.14) 0%, rgba(149,210,179,0.04) 100%);
+  }
+
+  /* Tier badges */
+  .tier-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.62rem;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-left: 8px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+  .tier-badge.t1 {
+    background: var(--tier1-bg);
+    color: var(--tier1-color);
+    border: 1px solid var(--tier1-border);
+  }
+  .tier-badge.t2 {
+    background: var(--tier2-bg);
+    color: var(--tier2-color);
+    border: 1px solid var(--tier2-border);
+  }
+
+  /* Venue */
+  .venue { display: flex; align-items: flex-start; gap: 5px; }
+  .venue-pin { flex-shrink: 0; margin-top: 2px; }
+  .venue-pin.usa { color: var(--teal); }
+  .venue-pin.intl { color: var(--intl-red); }
+
+  /* Page limit */
+  .page-limit { font-weight: 700; color: var(--teal-dark); }
+  [data-theme="dark"] .page-limit { color: var(--text); }
+  .page-note { color: var(--text-muted); font-size: 0.76rem; margin-top: 3px; }
+
+  /* Links */
+  a.site-link {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid rgba(83,131,145,0.3);
+    transition: color .2s, border-color .2s;
+    word-break: break-all;
+  }
+  a.site-link:hover { color: var(--teal-mid); border-bottom-color: var(--teal); }
+  [data-theme="dark"] a.site-link { color: var(--mint); border-bottom-color: rgba(149,210,179,0.4); }
+  [data-theme="dark"] a.site-link:hover { color: #fff; border-bottom-color: var(--mint); }
+  a.site-link svg { flex-shrink: 0; }
+
+  /* Past conferences */
+  tbody tr.past { opacity: 0.4; }
+  tbody tr.past:hover { opacity: 0.65; }
+  .past-tag {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    background: rgba(90,109,114,0.12);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* Flash on jump */
+  tbody tr.flash td { animation: flashRow 1.8s ease-out; }
+  @keyframes flashRow {
+    0%, 30% { background: rgba(149,210,179,0.35); }
+    100% { background: transparent; }
+  }
+  tbody tr.tier1.flash td { animation: flashRowT1 1.8s ease-out; }
+  @keyframes flashRowT1 {
+    0%, 30% { background: rgba(149,210,179,0.55); }
+    100% { background: linear-gradient(90deg, rgba(149,210,179,0.18) 0%, rgba(149,210,179,0.06) 100%); }
+  }
+
+  tr.filtered-out { display: none; }
+  #noMatchRow td {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 30px 18px;
+    font-style: italic;
+  }
+
+  .footer-note {
+    margin-top: 22px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.65;
+  }
+  .footer-note b { color: var(--teal-dark); }
+  [data-theme="dark"] .footer-note b { color: var(--mint); }
+  .copyright {
+    margin-top: 8px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 16px 12px 40px; }
+    .page-header-band { padding: 20px 18px; }
+    .page-header-band h1 { font-size: 1.35rem; }
+    td, thead th { padding: 10px 12px; }
+    .controls-spacer { display: none; }
+    .filter-group { flex: 1 1 100%; }
+  }
+
+  /* ---- 2027 additions ---- */
+  :root {
+    --rA-color:#2f5a65; --rA-bg:#dff0e6; --rA-border:#95D2B3;
+    --rB-color:#3d5a80; --rB-bg:#e6edf6; --rB-border:#b5c7de;
+    --rC-color:#6b5b4b; --rC-bg:#f3eee8; --rC-border:#d8cbbd;
+    --rN-color:#7a8589; --rN-bg:transparent; --rN-border:#c3ccce;
+    --ok:#2e7d4f; --rep:#a46a00; --exp:#6f7f84; --urgent:#c94a4a; --soon:#b07a00;
+  }
+  [data-theme="dark"] {
+    --rA-color:#95D2B3; --rA-bg:rgba(149,210,179,0.15); --rA-border:rgba(149,210,179,0.4);
+    --rB-color:#a9c2e6; --rB-bg:rgba(120,160,220,0.14); --rB-border:rgba(150,180,230,0.35);
+    --rC-color:#d8c3ac; --rC-bg:rgba(216,195,172,0.12); --rC-border:rgba(216,195,172,0.3);
+    --rN-color:#95a8ad; --rN-border:#3a4f5a;
+    --ok:#7fd3a0; --rep:#f0c060; --exp:#95a8ad; --urgent:#ff8080; --soon:#f0c060;
+  }
+  [data-theme="dark"] .page-header-band h1 { color: var(--mint); }
+  .page-header-band { padding: 20px 26px; }
+  .page-header-band h1 { margin: 0; }
+
+  /* Legend card */
+  .legend-card { display:grid; grid-template-columns: max-content 1fr; gap: 10px 22px; align-items:center;
+    margin-bottom: 16px; padding: 14px 20px; border:1px solid var(--border); border-radius:12px; background:var(--bg-pale); }
+  .lg-group { display:contents; }
+  .lg-title { font-size:0.66rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); font-weight:700; }
+  .lg-items { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:0.8rem; color:var(--text-muted); }
+  .lg-item { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+  .lg-item b { color: var(--text); font-weight:600; }
+  .legend-dot.usa { background: var(--teal); }
+  .legend-dot.tba { background:transparent; border:1.5px solid var(--text-muted); }
+  
+
+  .rank-badge { display:inline-block; padding:2px 8px; border-radius:12px; font-weight:700;
+    font-size:0.66rem; letter-spacing:0.5px; margin-left:8px; vertical-align:middle;
+    position:relative; top:-1px; min-width:26px; text-align:center; cursor:help; }
+  .legend-badge { min-width:30px; text-align:center; font-size:0.68rem; }
+  .rank-badge.rAs, .legend-badge.rAs { background:var(--tier1-bg); color:var(--tier1-color); border:1px solid var(--tier1-border); }
+  .rank-badge.rA,  .legend-badge.rA  { background:var(--rA-bg); color:var(--rA-color); border:1px solid var(--rA-border); }
+  .rank-badge.rB,  .legend-badge.rB  { background:var(--rB-bg); color:var(--rB-color); border:1px solid var(--rB-border); }
+  .rank-badge.rC,  .legend-badge.rC  { background:var(--rC-bg); color:var(--rC-color); border:1px solid var(--rC-border); }
+  .rank-badge.rN,  .legend-badge.rN  { background:var(--rN-bg); color:var(--rN-color); border:1px dashed var(--rN-border); }
+  .rank-badge .lab { font-size:0.6rem; margin-left:1px; }
+  .cycle { font-weight:600; color:var(--text-muted); font-size:0.84rem; }
+  .intl .cycle { color:var(--intl-red); opacity:.85; }
+
+  /* csrankings-style area tag (click = filter) */
+  .area-tag { cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:5px; margin-top:6px; padding:1px 9px 1px 7px;
+    border-radius:10px; font-size:0.68rem; font-weight:700; letter-spacing:0.2px;
+    color:var(--dc); background:color-mix(in srgb, var(--dc) 10%, transparent);
+    border:1px solid color-mix(in srgb, var(--dc) 35%, transparent); transition: background .2s; }
+  .area-tag:hover { background:color-mix(in srgb, var(--dc) 20%, transparent); }
+  .area-tag .fa { font-size:0.7rem; }
+  .d-sec{--dc:#b5473a} .d-crypto{--dc:#8a4fb0} .d-ml{--dc:#2a7ab0} .d-cv{--dc:#1f8a8a}
+  .d-ai{--dc:#3f6fd1} .d-nlp{--dc:#c0621d} .d-dm{--dc:#5d7f1f} .d-net{--dc:#2f6f5f}
+  .d-mobile{--dc:#7a5c2e} .d-sys{--dc:#5a5f8c} .d-mm{--dc:#b03f7a} .d-other{--dc:#6f7f84}
+  [data-theme="dark"] .d-sec{--dc:#ff9a8a} [data-theme="dark"] .d-crypto{--dc:#cfa3f0}
+  [data-theme="dark"] .d-ml{--dc:#86c5f0} [data-theme="dark"] .d-cv{--dc:#7fd8d8}
+  [data-theme="dark"] .d-ai{--dc:#9db8ff} [data-theme="dark"] .d-nlp{--dc:#f5b07a}
+  [data-theme="dark"] .d-dm{--dc:#b8d878} [data-theme="dark"] .d-net{--dc:#8fd6bf}
+  [data-theme="dark"] .d-mobile{--dc:#e0c08a} [data-theme="dark"] .d-sys{--dc:#b3b8ef}
+  [data-theme="dark"] .d-mm{--dc:#f29cc8} [data-theme="dark"] .d-other{--dc:#b5c2c6}
+
+  /* deadline status + countdown */
+  .status { display:inline-flex; align-items:center; gap:4px; margin-top:4px; font-size:0.64rem;
+    font-weight:700; letter-spacing:0.5px; text-transform:uppercase; white-space:nowrap; }
+  .status.ok  { color:var(--ok); } .status.rep { color:var(--rep); } .status.exp { color:var(--exp); }
+  .lg-item .status { margin-top:0; }
+  .due-date.est .d { font-style:italic; opacity:.85; }
+  .countdown { font-size:0.74rem; font-weight:600; color:var(--text-muted); margin-top:2px; }
+  .countdown.soon { color:var(--soon); } .countdown.urgent { color:var(--urgent); }
+  .venue-pin.tba { color: var(--text-muted); }
+  .tba-venue { color: var(--text-muted); font-style: italic; }
+  .src-note { display:block; color:var(--text-muted); font-size:0.7rem; margin-top:3px; font-weight:600; }
+  a.site-link .fa { font-size:0.68rem; opacity:.7; }
+
+  /* month separators */
+  tr.month-row td { padding: 9px 18px; font-size:0.72rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase;
+    color: var(--teal-dark); background: var(--bg-pale); border-top:1px solid var(--border); }
+  [data-theme="dark"] tr.month-row td { color: var(--mint); }
+  tbody tr.month-row:hover { background: transparent; }
+  tr.month-row.empty { display:none; }
+
+  /* search */
+  .search-box { position:relative; flex: 0 1 300px; }
+  .search-box .fa { position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:0.85rem; }
+  .search-box input { width:100%; font-family:inherit; font-size:0.86rem; padding:8px 14px 8px 34px; border-radius:20px;
+    border:1px solid var(--border); background:var(--bg); color:var(--text); outline:none; transition:border-color .2s, box-shadow .2s; }
+  .search-box input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(83,131,145,0.15); }
+  .kbd { position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:0.66rem; color:var(--text-muted);
+    border:1px solid var(--border); border-radius:5px; padding:0 5px; }
+
+  /* filter card */
+  .filters { display:flex; flex-direction:column; gap:12px; margin:-8px 0 14px; padding:14px 20px; background:var(--surface); border-radius:12px;
+    box-shadow:0 1px 3px rgba(47,90,101,0.04), 0 8px 22px -8px var(--shadow-soft); }
+  .filter-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px; }
+  .filter-row .filter-label { min-width:58px; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; flex:1; }
+  .chip { cursor:pointer; font-family:inherit; font-weight:700; font-size:0.76rem; padding:5px 12px;
+    border-radius:16px; border:1px solid var(--border); background:var(--bg); color:var(--teal-mid);
+    display:inline-flex; align-items:center; gap:6px; transition:background .2s,color .2s,border-color .2s; }
+  .chip:hover { border-color:var(--teal); color:var(--teal-dark); }
+  .chip .n { font-weight:600; font-size:0.68rem; color:var(--text-muted); }
+  .chip.active { background:linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); color:#fff; border-color:transparent;
+    box-shadow:0 2px 6px rgba(47,90,101,0.25); }
+  .chip.active .n { color:rgba(255,255,255,.8); }
+  [data-theme="dark"] .chip { color:var(--text-muted); }
+  [data-theme="dark"] .chip.active { color:#fff; }
+
+  .result-bar { display:flex; align-items:center; gap:14px; font-size:0.8rem; color:var(--text-muted); margin:0 0 10px 4px; min-height:22px; }
+  .reset-btn { cursor:pointer; border:none; background:none; font-family:inherit; font-size:0.8rem; font-weight:700;
+    color:var(--teal); padding:0; display:none; }
+  .reset-btn:hover { text-decoration:underline; }
+  .reset-btn.show { display:inline-flex; align-items:center; gap:5px; }
+  .hint { color: var(--intl-red); font-weight:600; }
+
+  .to-top { position:fixed; right:22px; bottom:22px; width:42px; height:42px; border-radius:50%; border:none; cursor:pointer;
+    background:linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); color:#fff; font-size:1rem;
+    box-shadow:0 4px 12px rgba(47,90,101,0.3); opacity:0; pointer-events:none; transition:opacity .25s; }
+  .to-top.show { opacity:1; pointer-events:auto; }
+  @media (max-width: 768px) { .search-box { flex: 1 1 100%; } }
+
+  .filter-row .chips + * {}
+  .filter-row:last-child { align-items:flex-start; }
+  .filter-row:last-child .filter-label { padding-top:8px; }
+
+  /* tier checkboxes */
+  .checks { display:inline-flex; flex-wrap:wrap; gap:6px; }
+  .check { cursor:pointer; user-select:none; display:inline-flex; align-items:center; gap:7px; font-weight:700; font-size:0.78rem;
+    color:var(--teal-mid); padding:5px 12px 5px 9px; border-radius:16px; border:1px solid var(--border); background:var(--bg);
+    transition:border-color .2s, background .2s, color .2s; }
+  .check:hover { border-color:var(--teal); }
+  .check input { position:absolute; opacity:0; width:0; height:0; }
+  .check .box { width:14px; height:14px; border-radius:4px; border:1.5px solid var(--text-muted); display:inline-block; position:relative; transition:all .15s; }
+  .check input:checked + .box { background:var(--teal); border-color:var(--teal); }
+  .check input:checked + .box::after { content:""; position:absolute; left:4px; top:1px; width:4px; height:8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .check:has(input:checked) { border-color:var(--teal); background:var(--bg-tint); color:var(--teal-dark); }
+  .check input:focus-visible + .box { box-shadow:0 0 0 3px rgba(83,131,145,0.25); }
+  [data-theme="dark"] .check { color:var(--text-muted); }
+  [data-theme="dark"] .check:has(input:checked) { color:var(--mint); background:var(--surface-hover); }
+  .d-oth{--dc:#6f7f84} [data-theme="dark"] .d-oth{--dc:#b5c2c6}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <a class="back-link" href="publications.html"><i class="fa fa-arrow-left"></i> Back to publications</a>
+
+  <section class="page-header-band">
+    <h1><i class="fa fa-calendar"></i> Preferred Publication Venues: 2027 Deadlines</h1>
+  </section>
+
+  <div class="legend-card">
+    <div class="lg-group">
+      <span class="lg-title">Tier (ICORE 2026)</span>
+      <div class="lg-items">
+        <span class="lg-item"><span class="legend-badge rAs">A*</span> Flagship</span>
+        <span class="lg-item"><span class="legend-badge rA">A</span> Excellent</span>
+        <span class="lg-item"><span class="legend-badge rB">B</span> Good</span>
+        <span class="lg-item"><span class="legend-badge rC">C</span> Other ranked</span>
+        <span class="lg-item"><span class="legend-badge rN">N/A</span> Not ranked</span>
+      </div>
+    </div>
+    <div class="lg-group">
+      <span class="lg-title">Deadline (AoE)</span>
+      <div class="lg-items">
+        <span class="lg-item"><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span> Official CFP</span>
+        <span class="lg-item"><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span> Deadline trackers</span>
+        <span class="lg-item"><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span> From last year</span>
+      </div>
+    </div>
+    <div class="lg-group">
+      <span class="lg-title">Location</span>
+      <div class="lg-items">
+        <span class="lg-item"><span class="legend-dot usa"></span> USA</span>
+        <span class="lg-item"><span class="legend-dot red"></span> <span class="intl-venue">International</span></span>
+        <span class="lg-item"><span class="legend-dot tba"></span> <span class="tba-venue">TBA</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="clock-box">
+      <div class="clock-label">Current date &amp; time</div>
+      <div class="clock" id="clock">&mdash;</div>
+    </div>
+    <button class="jump-btn" id="jumpBtn"><i class="fa fa-arrow-down"></i> Jump to upcoming</button>
+    <div class="controls-spacer"></div>
+    <div class="search-box">
+      <i class="fa fa-search"></i>
+      <input id="search" type="search" placeholder="Search venue, city, area…" autocomplete="off" aria-label="Search conferences">
+      <span class="kbd" id="kbd">/</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark theme"></button>
+  </div>
+
+  <div class="filters">
+    <div class="filter-row">
+      <div class="filter-group">
+        <span class="filter-label">Region</span>
+        <div class="seg" id="regionSeg">
+          <button class="seg-btn active" data-region="all">All</button>
+          <button class="seg-btn" data-region="us">USA</button>
+          <button class="seg-btn" data-region="intl">Outside US</button>
+          <button class="seg-btn" data-region="tba">TBA</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Tier</span>
+        <div class="checks" id="tierChecks" role="group" aria-label="Tier">
+          <label class="check"><input type="checkbox" value="as"><span class="box"></span>A*</label>
+          <label class="check"><input type="checkbox" value="a"><span class="box"></span>A</label>
+          <label class="check"><input type="checkbox" value="b"><span class="box"></span>B</label>
+          <label class="check"><input type="checkbox" value="c"><span class="box"></span>C</label>
+          <label class="check"><input type="checkbox" value="na"><span class="box"></span>N/A</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Show</span>
+        <div class="seg" id="statusSeg">
+          <button class="seg-btn active" data-status="all">All</button>
+          <button class="seg-btn" data-status="known">Confirmed / Reported</button>
+        </div>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Category</span>
+      <div class="chips" id="domainBar">
+<button class="chip active" data-domain="all">All <span class="n">81</span></button>
+<button class="chip" data-domain="sec"><i class="fa fa-shield"></i>Security &amp; Cryptography <span class="n">35</span></button>
+<button class="chip" data-domain="cv"><i class="fa fa-eye"></i>Computer Vision <span class="n">5</span></button>
+<button class="chip" data-domain="nlp"><i class="fa fa-language"></i>Natural Language Processing <span class="n">2</span></button>
+<button class="chip" data-domain="ml"><i class="fa fa-line-chart"></i>Machine Learning / AI <span class="n">16</span></button>
+<button class="chip" data-domain="oth"><i class="fa fa-th-large"></i>Others <span class="n">23</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-bar">
+    <span id="countNote"></span>
+    <button class="reset-btn" id="resetBtn"><i class="fa fa-times-circle"></i> Clear filters</button>
+    <span class="hint" id="hint"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Due Date (AoE)</th>
+          <th>Conference Title</th>
+          <th>Venue / Location</th>
+          <th>Page Limit</th>
+          <th>Website</th>
+        </tr>
+      </thead>
+      <tbody>
+
+<tr class="month-row" data-month="2027-01"><td colspan="5">January 2027</td></tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="nlp" data-due="2027-01-04" data-search="acl 2027 arr annual meeting of the association for computational linguistics kyoto, japan natural language processing">
+  <td class="due-date"><span class="d">4 Jan 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td class="intl"><div class="conf-name">ACL 2027 <span class="cycle">(ARR)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Annual Meeting of the Association for Computational Linguistics</div><div><button class="area-tag d-nlp" data-domain="nlp" title="Filter by this category"><i class="fa fa-language"></i>Natural language processing</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Kyoto, Japan</span></div></td>
+  <td><div class="page-limit">8 pg long / 4 pg short</div><div class="page-note">+ unlimited refs</div></td>
+  <td><a class="site-link" href="https://2027.aclweb.org/" target="_blank" rel="noopener" title="https://2027.aclweb.org/">2027.aclweb.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="oth" data-due="2027-01-06" data-search="ieee icdcs 2027  intl. conf. on distributed computing systems melbourne, australia (reported) distributed systems">
+  <td class="due-date"><span class="d">6 Jan 2027</span><div class="countdown"></div><div><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE ICDCS 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Intl. Conf. on Distributed Computing Systems</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Distributed systems</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Melbourne, Australia (reported)</span></div></td>
+  <td><div class="page-limit">10 pages</div><div class="page-note">+ refs, IEEE format</div></td>
+  <td><a class="site-link" href="https://icdcs2026.icdcs.org/" target="_blank" rel="noopener" title="https://icdcs2026.icdcs.org/">icdcs2026.icdcs.org <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="sec" data-due="2027-01-09" data-search="esorics 2027 winter european symposium on research in computer security tba (europe) computer security">
+  <td class="due-date est"><span class="d">9 Jan 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">ESORICS 2027 <span class="cycle">(Winter)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">European Symposium on Research in Computer Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">TBA (Europe)</span></div></td>
+  <td><div class="page-limit">20 pages</div><div class="page-note">LNCS format</div></td>
+  <td><a class="site-link" href="https://sites.google.com/di.uniroma1.it/esorics2026/home" target="_blank" rel="noopener" title="https://sites.google.com/di.uniroma1.it/esorics2026/home">sites.google.com/…/esorics2026 <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="ml" data-due="2027-01-11" data-search="ijcai 2027  intl. joint conf. on artificial intelligence kyoto, japan (+ hengqin, china) artificial intelligence">
+  <td class="due-date"><span class="d">11 Jan 2027</span><div class="countdown"></div><div><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span></div></td>
+  <td class="intl"><div class="conf-name">IJCAI 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Joint Conf. on Artificial Intelligence</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Artificial intelligence</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Kyoto, Japan (+ Hengqin, China)</span></div></td>
+  <td><div class="page-limit">7 pages</div><div class="page-note">+ 2 pages refs</div></td>
+  <td><a class="site-link" href="https://www.ijcai.org/" target="_blank" rel="noopener" title="https://www.ijcai.org/">ijcai.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="sec" data-due="2027-01-14" data-search="acm ccs 2027 cycle a conf. on computer and communications security atlanta, ga, usa computer security">
+  <td class="due-date est"><span class="d">14 Jan 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ACM CCS 2027 <span class="cycle">(Cycle A)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Conf. on Computer and Communications Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Atlanta, GA, USA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.sigsac.org/ccs/CCS2027/" target="_blank" rel="noopener" title="https://www.sigsac.org/ccs/CCS2027/">sigsac.org/…/CCS2027 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="c" data-domain="oth" data-due="2027-01-14" data-search="ieee icbc 2027  intl. conf. on blockchain and cryptocurrency toronto, canada blockchain">
+  <td class="due-date"><span class="d">14 Jan 2027</span><div class="countdown"></div><div><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE ICBC 2027 <span class="rank-badge rC" title="ICORE 2026: C">C</span></div><div class="conf-full">Intl. Conf. on Blockchain and Cryptocurrency</div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Toronto, Canada</span></div></td>
+  <td><div class="page-limit">6 pages</div><div class="page-note">7th page @ $100</div></td>
+  <td><a class="site-link" href="https://icbc2026.ieee-icbc.org/" target="_blank" rel="noopener" title="https://icbc2026.ieee-icbc.org/">icbc2026.ieee-icbc.org <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="sec" data-due="2027-01-15" data-search="iacr ches / tches jan issue cryptographic hardware and embedded systems (via tches journal) cancun, mexico (ches 2027, reported) cryptography">
+  <td class="due-date est"><span class="d">15 Jan 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">IACR CHES / TCHES <span class="cycle">(Jan issue)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Cryptographic Hardware and Embedded Systems (via TCHES journal)</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Cryptography</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Cancun, Mexico (CHES 2027, reported)</span></div></td>
+  <td><div class="page-limit">Check CFP</div><div class="page-note">Quarterly TCHES deadline</div></td>
+  <td><a class="site-link" href="https://tches.iacr.org/" target="_blank" rel="noopener" title="https://tches.iacr.org/">tches.iacr.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="ml" data-due="2027-01-22" data-search="icml 2027  intl. conf. on machine learning rio de janeiro, brazil (reported) machine learning">
+  <td class="due-date"><span class="d">22 Jan 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td class="intl"><div class="conf-name">ICML 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Conf. on Machine Learning</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Machine learning</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Rio de Janeiro, Brazil (reported)</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">+ unlimited refs/appendix</div></td>
+  <td><a class="site-link" href="https://icml.cc/Conferences/2027" target="_blank" rel="noopener" title="https://icml.cc/Conferences/2027">icml.cc/…/2027 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="sec" data-due="2027-01-26" data-search="usenix security 2027 cycle 2 usenix security symposium denver, co, usa computer security">
+  <td class="due-date"><span class="d">26 Jan 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td><div class="conf-name">USENIX Security 2027 <span class="cycle">(Cycle 2)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">USENIX Security Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Denver, CO, USA</span></div></td>
+  <td><div class="page-limit">13 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.usenix.org/conference/usenixsecurity27" target="_blank" rel="noopener" title="https://www.usenix.org/conference/usenixsecurity27">usenix.org/…/usenixsecurity27 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="sec" data-due="2027-01-28" data-search="ieee csf 2027 winter computer security foundations symposium tokyo, japan computer security">
+  <td class="due-date"><span class="d">28 Jan 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE CSF 2027 <span class="cycle">(Winter)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Computer Security Foundations Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Tokyo, Japan</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">excl. refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.ieee-security.org/TC/CSF2027/" target="_blank" rel="noopener" title="https://www.ieee-security.org/TC/CSF2027/">ieee-security.org/…/CSF2027 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="ml" data-due="2027-01-29" data-search="colt 2027  conf. on learning theory tokyo, japan machine learning">
+  <td class="due-date"><span class="d">29 Jan 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td class="intl"><div class="conf-name">COLT 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Conf. on Learning Theory</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Machine learning</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Tokyo, Japan</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">PMLR format, + refs/appendix</div></td>
+  <td><a class="site-link" href="https://learningtheory.org/colt2027/" target="_blank" rel="noopener" title="https://learningtheory.org/colt2027/">learningtheory.org/colt2027 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="b" data-domain="oth" data-due="2027-01-31" data-search="ieee compsac 2027  computers, software, and applications conference tokyo, japan software   applications">
+  <td class="due-date"><span class="d">31 Jan 2027</span><div class="countdown"></div><div><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE COMPSAC 2027 <span class="rank-badge rB" title="ICORE 2026: B (good)">B</span></div><div class="conf-full">Computers, Software, and Applications Conference</div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Tokyo, Japan</span></div></td>
+  <td><div class="page-limit">10 pages</div><div class="page-note">+2 extra allowed</div></td>
+  <td><a class="site-link" href="https://www.computer.org/conferences/cfp-ieee-compsac-2027" target="_blank" rel="noopener" title="https://www.computer.org/conferences/cfp-ieee-compsac-2027">computer.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-02"><td colspan="5">February 2027</td></tr>
+<tr data-region="intl" data-rank="c" data-domain="sec" data-due="2027-02-01" data-search="eai securecomm 2027  conf. on security   privacy in communication networks hefei, china computer security">
+  <td class="due-date"><span class="d">1 Feb 2027</span><div class="countdown"></div><div><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span></div></td>
+  <td class="intl"><div class="conf-name">EAI SecureComm 2027 <span class="rank-badge rC" title="ICORE 2026: C">C</span></div><div class="conf-full">Conf. on Security &amp; Privacy in Communication Networks</div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Hefei, China</span></div></td>
+  <td><div class="page-limit">12&ndash;20 pages</div><div class="page-note">Springer LNICST</div></td>
+  <td><a class="site-link" href="https://easychair.org/cfp/securecomm2027" target="_blank" rel="noopener" title="https://easychair.org/cfp/securecomm2027">easychair.org/…/securecomm2027 <i class="fa fa-external-link"></i></a><span class="src-note">EasyChair CFP</span></td>
+</tr>
+<tr data-region="tba" data-rank="b" data-domain="oth" data-due="2027-02-01" data-search="ieee smartcomp 2027  intl. conf. on smart computing tba smart computing / iot">
+  <td class="due-date est"><span class="d">1 Feb 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE SMARTCOMP 2027 <span class="rank-badge rB" title="ICORE 2026: B (good)">B</span></div><div class="conf-full">Intl. Conf. on Smart Computing</div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">Including references</div></td>
+  <td><a class="site-link" href="https://smartcomp2026.unime.it/" target="_blank" rel="noopener" title="https://smartcomp2026.unime.it/">smartcomp2026.unime.it <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="ml" data-due="2027-02-01" data-search="acm kdd 2027 cycle 2 acm sigkdd conf. on knowledge discovery and data mining san jose, ca, usa data mining">
+  <td class="due-date est"><span class="d">1 Feb 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ACM KDD 2027 <span class="cycle">(Cycle 2)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">ACM SIGKDD Conf. on Knowledge Discovery and Data Mining</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Data mining</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>San Jose, CA, USA</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://kdd.org/" target="_blank" rel="noopener" title="https://kdd.org/">kdd.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="oth" data-due="2027-02-02" data-search="acm sigcomm 2027  acm sigcomm conference bangkok, thailand computer networks">
+  <td class="due-date"><span class="d">2 Feb 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td class="intl"><div class="conf-name">ACM SIGCOMM 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">ACM SIGCOMM Conference</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Computer networks</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Bangkok, Thailand</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://conferences.sigcomm.org/sigcomm/2027/" target="_blank" rel="noopener" title="https://conferences.sigcomm.org/sigcomm/2027/">conferences.sigcomm.org/…/2027 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="us" data-rank="na" data-domain="sec" data-due="2027-02-04" data-search="usenix sais 2027  usenix conf. on secure agentic-ai systems (first edition) santa clara, ca, usa computer security">
+  <td class="due-date"><span class="d">4 Feb 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td><div class="conf-name">USENIX SAIS 2027 <span class="rank-badge rN" title="Not ranked in ICORE 2026">N/A</span></div><div class="conf-full">USENIX Conf. on Secure Agentic-AI Systems (first edition)</div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Santa Clara, CA, USA</span></div></td>
+  <td><div class="page-limit">13 pages</div><div class="page-note">+ refs/appendices (30 max)</div></td>
+  <td><a class="site-link" href="https://www.usenix.org/conference/sais27" target="_blank" rel="noopener" title="https://www.usenix.org/conference/sais27">usenix.org/…/sais27 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-02-12" data-search="soups 2027  symposium on usable privacy and security tba computer security">
+  <td class="due-date est"><span class="d">12 Feb 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">SOUPS 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Symposium on Usable Privacy and Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">excl. refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.usenix.org/conference/soups2026" target="_blank" rel="noopener" title="https://www.usenix.org/conference/soups2026">usenix.org/…/soups2026 <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="sec" data-due="2027-02-12" data-search="iacr crypto 2027  annual intl. cryptology conference santa barbara, ca, usa (usual) cryptography">
+  <td class="due-date est"><span class="d">12 Feb 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IACR CRYPTO 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Annual Intl. Cryptology Conference</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Cryptography</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Santa Barbara, CA, USA (usual)</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://www.iacr.org/" target="_blank" rel="noopener" title="https://www.iacr.org/">iacr.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="ml" data-due="2027-02-25" data-search="uai 2027  conf. on uncertainty in artificial intelligence tba machine learning">
+  <td class="due-date est"><span class="d">25 Feb 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">UAI 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Conf. on Uncertainty in Artificial Intelligence</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Machine learning</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://auai.org/" target="_blank" rel="noopener" title="https://auai.org/">auai.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="sec" data-due="2027-02-28" data-search="pets 2027 issue 4 privacy enhancing technologies symposium delft, netherlands (reported) computer security">
+  <td class="due-date"><span class="d">28 Feb 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td class="intl"><div class="conf-name">PETS 2027 <span class="cycle">(Issue 4)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Privacy Enhancing Technologies Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Delft, Netherlands (reported)</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">main body, + refs/appendices</div></td>
+  <td><a class="site-link" href="https://petsymposium.org/cfp27.php" target="_blank" rel="noopener" title="https://petsymposium.org/cfp27.php">petsymposium.org/cfp27.php <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-03"><td colspan="5">March 2027</td></tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="oth" data-due="2027-03-06" data-search="acm mobicom 2027 winter intl. conf. on mobile computing and networking athens, greece mobile computing">
+  <td class="due-date est"><span class="d">6 Mar 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">ACM MobiCom 2027 <span class="cycle">(Winter)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Conf. on Mobile Computing and Networking</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Mobile computing</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Athens, Greece</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://sigmobile.org/mobicom/2027/" target="_blank" rel="noopener" title="https://sigmobile.org/mobicom/2027/">sigmobile.org/…/2027 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="cv" data-due="2027-03-08" data-search="iccv 2027  intl. conf. on computer vision hong kong computer vision">
+  <td class="due-date est"><span class="d">8 Mar 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">ICCV 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Conf. on Computer Vision</div><div><button class="area-tag d-cv" data-domain="cv" title="Filter by this category"><i class="fa fa-eye"></i>Computer vision</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Hong Kong</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">+ refs</div></td>
+  <td><a class="site-link" href="https://iccv.thecvf.com/" target="_blank" rel="noopener" title="https://iccv.thecvf.com/">iccv.thecvf.com <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="ml" data-due="2027-03-12" data-search="ecml pkdd 2027  european conf. on machine learning and knowledge discovery in databases eindhoven, netherlands machine learning">
+  <td class="due-date est"><span class="d">12 Mar 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">ECML PKDD 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">European Conf. on Machine Learning and Knowledge Discovery in Databases</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Machine learning</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Eindhoven, Netherlands</span></div></td>
+  <td><div class="page-limit">16 pages</div><div class="page-note">incl. refs, LNCS</div></td>
+  <td><a class="site-link" href="https://ecmlpkdd.org/2027/" target="_blank" rel="noopener" title="https://ecmlpkdd.org/2027/">ecmlpkdd.org/2027 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="na" data-domain="oth" data-due="2027-03-31" data-search="ieee smartgridcomm 2027  comm., control   computing for smart grids tokyo, japan smart grid networking">
+  <td class="due-date"><span class="d">31 Mar 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE SmartGridComm 2027 <span class="rank-badge rN" title="Not ranked in ICORE 2026">N/A</span></div><div class="conf-full">Comm., Control &amp; Computing for Smart Grids</div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Tokyo, Japan</span></div></td>
+  <td><div class="page-limit">6 pages</div><div class="page-note">7th page @ $100</div></td>
+  <td><a class="site-link" href="https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027" target="_blank" rel="noopener" title="https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027">comsoc.org <i class="fa fa-external-link"></i></a><span class="src-note">ComSoc listing</span></td>
+</tr>
+<tr class="month-row" data-month="2027-04"><td colspan="5">April 2027</td></tr>
+<tr data-region="intl" data-rank="b" data-domain="oth" data-due="2027-04-01" data-search="ieee globecom 2027  global communications conference abu dhabi, uae (reported) communications">
+  <td class="due-date est"><span class="d">1 Apr 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE GLOBECOM 2027 <span class="rank-badge rB" title="ICORE 2026: B (good)">B</span></div><div class="conf-full">Global Communications Conference</div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Abu Dhabi, UAE (reported)</span></div></td>
+  <td><div class="page-limit">6 pages</div><div class="page-note">+2 extra @ $100/pg</div></td>
+  <td><a class="site-link" href="https://globecom2026.ieee-globecom.org/" target="_blank" rel="noopener" title="https://globecom2026.ieee-globecom.org/">globecom2026.ieee-globecom.org <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="oth" data-due="2027-04-01" data-search="acm multimedia 2027  acm intl. conf. on multimedia hong kong multimedia">
+  <td class="due-date est"><span class="d">1 Apr 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">ACM Multimedia 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">ACM Intl. Conf. on Multimedia</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Multimedia</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Hong Kong</span></div></td>
+  <td><div class="page-limit">6&ndash;8 pages</div><div class="page-note">+ refs</div></td>
+  <td><a class="site-link" href="https://acmmm.org/" target="_blank" rel="noopener" title="https://acmmm.org/">acmmm.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="ml" data-due="2027-04-14" data-search="ecai 2027  european conf. on artificial intelligence athens, greece artificial intelligence">
+  <td class="due-date"><span class="d">14 Apr 2027</span><div class="countdown"></div><div><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span></div></td>
+  <td class="intl"><div class="conf-name">ECAI 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">European Conf. on Artificial Intelligence</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Artificial intelligence</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Athens, Greece</span></div></td>
+  <td><div class="page-limit">7 pages</div><div class="page-note">+ 1 page refs</div></td>
+  <td><a class="site-link" href="https://www.eurai.org/" target="_blank" rel="noopener" title="https://www.eurai.org/">eurai.org <i class="fa fa-external-link"></i></a><span class="src-note">EurAI</span></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="sec" data-due="2027-04-15" data-search="iacr ches / tches apr issue cryptographic hardware and embedded systems (via tches journal) cancun, mexico (ches 2027, reported) cryptography">
+  <td class="due-date est"><span class="d">15 Apr 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">IACR CHES / TCHES <span class="cycle">(Apr issue)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Cryptographic Hardware and Embedded Systems (via TCHES journal)</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Cryptography</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Cancun, Mexico (CHES 2027, reported)</span></div></td>
+  <td><div class="page-limit">Check CFP</div><div class="page-note">Quarterly TCHES deadline</div></td>
+  <td><a class="site-link" href="https://tches.iacr.org/" target="_blank" rel="noopener" title="https://tches.iacr.org/">tches.iacr.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-04-16" data-search="raid 2027  symposium on research in attacks, intrusions and defenses tba computer security">
+  <td class="due-date est"><span class="d">16 Apr 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">RAID 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Symposium on Research in Attacks, Intrusions and Defenses</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://www.myhuiban.com/conference/64" target="_blank" rel="noopener" title="https://www.myhuiban.com/conference/64">myhuiban.com <i class="fa fa-external-link"></i></a><span class="src-note">tracker</span></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="sec" data-due="2027-04-21" data-search="esorics 2027 spring european symposium on research in computer security tba (europe) computer security">
+  <td class="due-date est"><span class="d">21 Apr 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">ESORICS 2027 <span class="cycle">(Spring)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">European Symposium on Research in Computer Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">TBA (Europe)</span></div></td>
+  <td><div class="page-limit">20 pages</div><div class="page-note">LNCS format</div></td>
+  <td><a class="site-link" href="https://sites.google.com/di.uniroma1.it/esorics2026/home" target="_blank" rel="noopener" title="https://sites.google.com/di.uniroma1.it/esorics2026/home">sites.google.com/…/esorics2026 <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="oth" data-due="2027-04-22" data-search="usenix nsdi 2028 spring networked systems design and implementation santa clara, ca, usa computer networks">
+  <td class="due-date est"><span class="d">22 Apr 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">USENIX NSDI 2028 <span class="cycle">(Spring)</span> <span class="rank-badge rAs" title="A* (flagship)">A*</span></div><div class="conf-full">Networked Systems Design and Implementation</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Computer networks</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Santa Clara, CA, USA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.usenix.org/conferences" target="_blank" rel="noopener" title="https://www.usenix.org/conferences">usenix.org/conferences <i class="fa fa-external-link"></i></a><span class="src-note">USENIX listing</span></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="ml" data-due="2027-04-23" data-search="kr 2027  principles of knowledge representation and reasoning buenos aires, argentina artificial intelligence">
+  <td class="due-date"><span class="d">23 Apr 2027</span><div class="countdown"></div><div><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span></div></td>
+  <td class="intl"><div class="conf-name">KR 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Principles of Knowledge Representation and Reasoning</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Artificial intelligence</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Buenos Aires, Argentina</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://kr.org/" target="_blank" rel="noopener" title="https://kr.org/">kr.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="sec" data-due="2027-04-29" data-search="acm ccs 2027 cycle b conf. on computer and communications security atlanta, ga, usa computer security">
+  <td class="due-date est"><span class="d">29 Apr 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ACM CCS 2027 <span class="cycle">(Cycle B)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Conf. on Computer and Communications Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Atlanta, GA, USA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.sigsac.org/ccs/CCS2027/" target="_blank" rel="noopener" title="https://www.sigsac.org/ccs/CCS2027/">sigsac.org/…/CCS2027 <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-05"><td colspan="5">May 2027</td></tr>
+<tr data-region="us" data-rank="b" data-domain="oth" data-due="2027-05-02" data-search="ieee lcn 2027  conf. on local computer networks daytona beach, fl, usa computer networks">
+  <td class="due-date"><span class="d">2 May 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td><div class="conf-name">IEEE LCN 2027 <span class="rank-badge rB" title="ICORE 2026: B (good)">B</span></div><div class="conf-full">Conf. on Local Computer Networks</div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Daytona Beach, FL, USA</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">+ refs &amp; appendices</div></td>
+  <td><a class="site-link" href="https://www.ieeelcn.org/LCN2027-CfP.pdf" target="_blank" rel="noopener" title="https://www.ieeelcn.org/LCN2027-CfP.pdf">ieeelcn.org/LCN2027-CfP.pdf <i class="fa fa-external-link"></i></a><span class="src-note">CFP (PDF)</span></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="sec" data-due="2027-05-06" data-search="ndss 2028 summer network and distributed system security symposium tba computer security">
+  <td class="due-date est"><span class="d">6 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">NDSS 2028 <span class="cycle">(Summer)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Network and Distributed System Security Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">13 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.ndss-symposium.org/" target="_blank" rel="noopener" title="https://www.ndss-symposium.org/">ndss-symposium.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="ml" data-due="2027-05-06" data-search="neurips 2027  conf. on neural information processing systems europe (city tba, reported) machine learning">
+  <td class="due-date est"><span class="d">6 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">NeurIPS 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Conf. on Neural Information Processing Systems</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Machine learning</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Europe (city TBA, reported)</span></div></td>
+  <td><div class="page-limit">9 pages</div><div class="page-note">+ refs/checklist/appendix</div></td>
+  <td><a class="site-link" href="https://neurips.cc/" target="_blank" rel="noopener" title="https://neurips.cc/">neurips.cc <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="b" data-domain="sec" data-due="2027-05-11" data-search="ieee cns 2027  conf. on communications and network security tba network security">
+  <td class="due-date est"><span class="d">11 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE CNS 2027 <span class="rank-badge rB" title="B (good)">B</span></div><div class="conf-full">Conf. on Communications and Network Security</div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">9 pages</div><div class="page-note">Including references</div></td>
+  <td><a class="site-link" href="https://www.ieee-cns.org/" target="_blank" rel="noopener" title="https://www.ieee-cns.org/">ieee-cns.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="us" data-rank="na" data-domain="oth" data-due="2027-05-15" data-search="ieee milcom 2027  military communications conference san antonio, tx, usa (reported) communications">
+  <td class="due-date est"><span class="d">15 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE MILCOM 2027 <span class="rank-badge rN" title="Not ranked in ICORE 2026">N/A</span></div><div class="conf-full">Military Communications Conference</div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>San Antonio, TX, USA (reported)</span></div></td>
+  <td><div class="page-limit">6 pages</div><div class="page-note">Standard IEEE</div></td>
+  <td><a class="site-link" href="https://milcom2026.ieee-milcom.org/" target="_blank" rel="noopener" title="https://milcom2026.ieee-milcom.org/">milcom2026.ieee-milcom.org <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="na" data-domain="oth" data-due="2027-05-17" data-search="ieee brains 2027  blockchain research   applications for innovative networks tba blockchain">
+  <td class="due-date est"><span class="d">17 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE BRAINS 2027 <span class="rank-badge rN" title="Not ranked in ICORE 2026">N/A</span></div><div class="conf-full">Blockchain Research &amp; Applications for Innovative Networks</div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">Full; 4 pg short</div></td>
+  <td><a class="site-link" href="https://brains.dnac.org/2026/" target="_blank" rel="noopener" title="https://brains.dnac.org/2026/">brains.dnac.org <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-05-22" data-search="iacr asiacrypt 2027  intl. conf. on the theory and application of cryptology and information security tba cryptography">
+  <td class="due-date est"><span class="d">22 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IACR ASIACRYPT 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Intl. Conf. on the Theory and Application of Cryptology and Information Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Cryptography</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://www.iacr.org/" target="_blank" rel="noopener" title="https://www.iacr.org/">iacr.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="nlp" data-due="2027-05-25" data-search="emnlp 2027 arr conf. on empirical methods in natural language processing mexico or central america (tentative) natural language processing">
+  <td class="due-date est"><span class="d">25 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">EMNLP 2027 <span class="cycle">(ARR)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Conf. on Empirical Methods in Natural Language Processing</div><div><button class="area-tag d-nlp" data-domain="nlp" title="Filter by this category"><i class="fa fa-language"></i>Natural language processing</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Mexico or Central America (tentative)</span></div></td>
+  <td><div class="page-limit">8 pg long / 4 pg short</div><div class="page-note">+ unlimited refs</div></td>
+  <td><a class="site-link" href="https://aclrollingreview.org/" target="_blank" rel="noopener" title="https://aclrollingreview.org/">aclrollingreview.org <i class="fa fa-external-link"></i></a><span class="src-note">ACL Rolling Review</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-05-26" data-search="acsac 2027  annual computer security applications conference tba computer security">
+  <td class="due-date est"><span class="d">26 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ACSAC 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Annual Computer Security Applications Conference</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">Check CFP</div><div class="page-note">2026: ~10 pages, ACM</div></td>
+  <td><a class="site-link" href="https://www.acsac.org/" target="_blank" rel="noopener" title="https://www.acsac.org/">acsac.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="cv" data-due="2027-05-29" data-search="bmvc 2027  british machine vision conference tba (uk) computer vision">
+  <td class="due-date est"><span class="d">29 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">BMVC 2027 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">British Machine Vision Conference</div><div><button class="area-tag d-cv" data-domain="cv" title="Filter by this category"><i class="fa fa-eye"></i>Computer vision</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">TBA (UK)</span></div></td>
+  <td><div class="page-limit">14 pages</div><div class="page-note">+ refs</div></td>
+  <td><a class="site-link" href="https://bmvc2026.bmva.org/" target="_blank" rel="noopener" title="https://bmvc2026.bmva.org/">bmvc2026.bmva.org <i class="fa fa-external-link"></i></a><span class="src-note">2026 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-05-31" data-search="pets 2028 issue 1 privacy enhancing technologies symposium tba computer security">
+  <td class="due-date est"><span class="d">31 May 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">PETS 2028 <span class="cycle">(Issue 1)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Privacy Enhancing Technologies Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">main body, + refs/appendices</div></td>
+  <td><a class="site-link" href="https://petsymposium.org/" target="_blank" rel="noopener" title="https://petsymposium.org/">petsymposium.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-06"><td colspan="5">June 2027</td></tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="ml" data-due="2027-06-06" data-search="ieee icdm 2027  ieee intl. conf. on data mining brisbane, australia data mining">
+  <td class="due-date"><span class="d">6 Jun 2027</span><div class="countdown"></div><div><span class="status rep"><i class="fa fa-info-circle"></i>Reported</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE ICDM 2027 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">IEEE Intl. Conf. on Data Mining</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Data mining</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Brisbane, Australia</span></div></td>
+  <td><div class="page-limit">10 pages</div><div class="page-note">incl. refs, IEEE format</div></td>
+  <td><a class="site-link" href="https://www.myhuiban.com/conference/142" target="_blank" rel="noopener" title="https://www.myhuiban.com/conference/142">myhuiban.com <i class="fa fa-external-link"></i></a><span class="src-note">tracker</span></td>
+</tr>
+<tr data-region="intl" data-rank="c" data-domain="oth" data-due="2027-06-08" data-search="ieee healthcom 2027  intl. conf. on e-health networking   services london, uk e-health networking">
+  <td class="due-date"><span class="d">8 Jun 2027</span><div class="countdown"></div><div><span class="status ok"><i class="fa fa-check-circle"></i>Confirmed</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE HealthCom 2027 <span class="rank-badge rC" title="ICORE 2026: C">C</span></div><div class="conf-full">Intl. Conf. on E-health Networking &amp; Services</div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">London, UK</span></div></td>
+  <td><div class="page-limit">6 pages</div><div class="page-note">+1 extra @ $85</div></td>
+  <td><a class="site-link" href="https://www.comsoc.org/conferences-events/ieee-international-conference-e-health-networking-application-services-2027" target="_blank" rel="noopener" title="https://www.comsoc.org/conferences-events/ieee-international-conference-e-health-networking-application-services-2027">comsoc.org <i class="fa fa-external-link"></i></a><span class="src-note">ComSoc listing</span></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="sec" data-due="2027-06-11" data-search="ieee s p 2028 cycle 1 symposium on security and privacy tba computer security">
+  <td class="due-date est"><span class="d">11 Jun 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE S&amp;P 2028 <span class="cycle">(Cycle 1)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Symposium on Security and Privacy</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">13 pg + 5 pg</div><div class="page-note">18 max (refs/appendix)</div></td>
+  <td><a class="site-link" href="https://sp2027.ieee-security.org/" target="_blank" rel="noopener" title="https://sp2027.ieee-security.org/">sp2027.ieee-security.org <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="cv" data-due="2027-06-26" data-search="wacv 2028 round 1 ieee/cvf winter conf. on applications of computer vision tba computer vision">
+  <td class="due-date est"><span class="d">26 Jun 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">WACV 2028 <span class="cycle">(Round 1)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">IEEE/CVF Winter Conf. on Applications of Computer Vision</div><div><button class="area-tag d-cv" data-domain="cv" title="Filter by this category"><i class="fa fa-eye"></i>Computer vision</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">+ refs</div></td>
+  <td><a class="site-link" href="https://wacv.thecvf.com/" target="_blank" rel="noopener" title="https://wacv.thecvf.com/">wacv.thecvf.com <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-07"><td colspan="5">July 2027</td></tr>
+<tr data-region="us" data-rank="b" data-domain="oth" data-due="2027-07-01" data-search="ieee ccnc 2028  consumer communications   networking conference las vegas, nv, usa (usual) computer networks">
+  <td class="due-date est"><span class="d">1 Jul 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE CCNC 2028 <span class="rank-badge rB" title="ICORE 2026: B (good)">B</span></div><div class="conf-full">Consumer Communications &amp; Networking Conference</div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Las Vegas, NV, USA (usual)</span></div></td>
+  <td><div class="page-limit">6 pages</div><div class="page-note">+3 extra @ $100/pg</div></td>
+  <td><a class="site-link" href="https://ccnc2027.ieee-ccnc.org/" target="_blank" rel="noopener" title="https://ccnc2027.ieee-ccnc.org/">ccnc2027.ieee-ccnc.org <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-07-15" data-search="iacr ches / tches jul issue cryptographic hardware and embedded systems (via tches journal) tba (ches 2028) cryptography">
+  <td class="due-date est"><span class="d">15 Jul 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IACR CHES / TCHES <span class="cycle">(Jul issue)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Cryptographic Hardware and Embedded Systems (via TCHES journal)</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Cryptography</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA (CHES 2028)</span></div></td>
+  <td><div class="page-limit">Check CFP</div><div class="page-note">Quarterly TCHES deadline</div></td>
+  <td><a class="site-link" href="https://tches.iacr.org/" target="_blank" rel="noopener" title="https://tches.iacr.org/">tches.iacr.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="oth" data-due="2027-07-24" data-search="ieee infocom 2028  intl. conf. on computer communications tba computer networks">
+  <td class="due-date est"><span class="d">24 Jul 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE INFOCOM 2028 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Conf. on Computer Communications</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Computer networks</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">10 pages</div><div class="page-note">9 pg main + refs</div></td>
+  <td><a class="site-link" href="https://infocom2027.ieee-infocom.org/" target="_blank" rel="noopener" title="https://infocom2027.ieee-infocom.org/">infocom2027.ieee-infocom.org <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="ml" data-due="2027-07-26" data-search="acm kdd 2028 cycle 1 acm sigkdd conf. on knowledge discovery and data mining tba data mining">
+  <td class="due-date est"><span class="d">26 Jul 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ACM KDD 2028 <span class="cycle">(Cycle 1)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">ACM SIGKDD Conf. on Knowledge Discovery and Data Mining</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Data mining</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://kdd.org/" target="_blank" rel="noopener" title="https://kdd.org/">kdd.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="ml" data-due="2027-07-28" data-search="aaai 2028  aaai conf. on artificial intelligence tba artificial intelligence">
+  <td class="due-date est"><span class="d">28 Jul 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">AAAI 2028 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">AAAI Conf. on Artificial Intelligence</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Artificial intelligence</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">7 pages</div><div class="page-note">+ refs/checklist</div></td>
+  <td><a class="site-link" href="https://aaai.org/" target="_blank" rel="noopener" title="https://aaai.org/">aaai.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-08"><td colspan="5">August 2027</td></tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-08-03" data-search="ieee csf 2028 summer computer security foundations symposium tba computer security">
+  <td class="due-date est"><span class="d">3 Aug 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE CSF 2028 <span class="cycle">(Summer)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Computer Security Foundations Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">excl. refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.ieee-security.org/TC/CSF2027/" target="_blank" rel="noopener" title="https://www.ieee-security.org/TC/CSF2027/">ieee-security.org/…/CSF2027 <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="sec" data-due="2027-08-19" data-search="ndss 2028 fall network and distributed system security symposium tba computer security">
+  <td class="due-date est"><span class="d">19 Aug 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">NDSS 2028 <span class="cycle">(Fall)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Network and Distributed System Security Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">13 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.ndss-symposium.org/" target="_blank" rel="noopener" title="https://www.ndss-symposium.org/">ndss-symposium.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-08-21" data-search="acm asiaccs 2028 cycle 1 acm asia conf. on computer and communications security tba computer security">
+  <td class="due-date est"><span class="d">21 Aug 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ACM AsiaCCS 2028 <span class="cycle">(Cycle 1)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">ACM Asia Conf. on Computer and Communications Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">ACM format, + refs</div></td>
+  <td><a class="site-link" href="https://asiaccs2027.cityu.edu.mo/index.html" target="_blank" rel="noopener" title="https://asiaccs2027.cityu.edu.mo/index.html">asiaccs2027.cityu.edu.mo <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="sec" data-due="2027-08-25" data-search="usenix security 2028 cycle 1 usenix security symposium seattle, wa, usa computer security">
+  <td class="due-date est"><span class="d">25 Aug 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">USENIX Security 2028 <span class="cycle">(Cycle 1)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">USENIX Security Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Seattle, WA, USA</span></div></td>
+  <td><div class="page-limit">13 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.usenix.org/conferences" target="_blank" rel="noopener" title="https://www.usenix.org/conferences">usenix.org/conferences <i class="fa fa-external-link"></i></a><span class="src-note">USENIX listing</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="cv" data-due="2027-08-28" data-search="wacv 2028 round 2 ieee/cvf winter conf. on applications of computer vision tba computer vision">
+  <td class="due-date est"><span class="d">28 Aug 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">WACV 2028 <span class="cycle">(Round 2)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">IEEE/CVF Winter Conf. on Applications of Computer Vision</div><div><button class="area-tag d-cv" data-domain="cv" title="Filter by this category"><i class="fa fa-eye"></i>Computer vision</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">+ refs</div></td>
+  <td><a class="site-link" href="https://wacv.thecvf.com/" target="_blank" rel="noopener" title="https://wacv.thecvf.com/">wacv.thecvf.com <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-08-31" data-search="pets 2028 issue 2 privacy enhancing technologies symposium tba computer security">
+  <td class="due-date est"><span class="d">31 Aug 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">PETS 2028 <span class="cycle">(Issue 2)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Privacy Enhancing Technologies Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">main body, + refs/appendices</div></td>
+  <td><a class="site-link" href="https://petsymposium.org/" target="_blank" rel="noopener" title="https://petsymposium.org/">petsymposium.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-09"><td colspan="5">September 2027</td></tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="oth" data-due="2027-09-02" data-search="acm mobicom 2028 summer intl. conf. on mobile computing and networking tba mobile computing">
+  <td class="due-date est"><span class="d">2 Sep 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ACM MobiCom 2028 <span class="cycle">(Summer)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Conf. on Mobile Computing and Networking</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Mobile computing</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://sigmobile.org/mobicom/2027/" target="_blank" rel="noopener" title="https://sigmobile.org/mobicom/2027/">sigmobile.org/…/2027 <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="oth" data-due="2027-09-16" data-search="usenix nsdi 2028 fall networked systems design and implementation santa clara, ca, usa computer networks">
+  <td class="due-date est"><span class="d">16 Sep 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">USENIX NSDI 2028 <span class="cycle">(Fall)</span> <span class="rank-badge rAs" title="A* (flagship)">A*</span></div><div class="conf-full">Networked Systems Design and Implementation</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Computer networks</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Santa Clara, CA, USA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.usenix.org/conferences" target="_blank" rel="noopener" title="https://www.usenix.org/conferences">usenix.org/conferences <i class="fa fa-external-link"></i></a><span class="src-note">USENIX listing</span></td>
+</tr>
+<tr class="tier1" data-region="intl" data-rank="as" data-domain="sec" data-due="2027-09-17" data-search="iacr eurocrypt 2028  intl. conf. on the theory and applications of cryptographic techniques tba (europe) cryptography">
+  <td class="due-date est"><span class="d">17 Sep 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">IACR EUROCRYPT 2028 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Conf. on the Theory and Applications of Cryptographic Techniques</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Cryptography</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">TBA (Europe)</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://www.iacr.org/" target="_blank" rel="noopener" title="https://www.iacr.org/">iacr.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-09-17" data-search="ifca fc 2028  financial cryptography and data security tba computer security">
+  <td class="due-date est"><span class="d">17 Sep 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IFCA FC 2028 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Financial Cryptography and Data Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">15 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://ifca.ai/" target="_blank" rel="noopener" title="https://ifca.ai/">ifca.ai <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="ml" data-due="2027-09-25" data-search="iclr 2028  intl. conf. on learning representations tba machine learning">
+  <td class="due-date est"><span class="d">25 Sep 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ICLR 2028 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Conf. on Learning Representations</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Machine learning</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">9 pages</div><div class="page-note">+ unlimited refs/appendix</div></td>
+  <td><a class="site-link" href="https://iclr.cc/" target="_blank" rel="noopener" title="https://iclr.cc/">iclr.cc <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="na" data-domain="sec" data-due="2027-09-29" data-search="ieee satml 2028  conf. on secure and trustworthy machine learning tba security / ml">
+  <td class="due-date est"><span class="d">29 Sep 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE SaTML 2028 <span class="rank-badge rN" title="Not ranked in ICORE 2026">N/A</span></div><div class="conf-full">Conf. on Secure and Trustworthy Machine Learning</div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://satml.org/" target="_blank" rel="noopener" title="https://satml.org/">satml.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-10"><td colspan="5">October 2027</td></tr>
+<tr data-region="tba" data-rank="a" data-domain="ml" data-due="2027-10-01" data-search="aamas 2028  intl. conf. on autonomous agents and multiagent systems tba (americas preferred) artificial intelligence">
+  <td class="due-date est"><span class="d">1 Oct 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">AAMAS 2028 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Intl. Conf. on Autonomous Agents and Multiagent Systems</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Artificial intelligence</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA (Americas preferred)</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">incl. appendix</div></td>
+  <td><a class="site-link" href="https://www.ifaamas.org/" target="_blank" rel="noopener" title="https://www.ifaamas.org/">ifaamas.org <i class="fa fa-external-link"></i></a><span class="src-note">IFAAMAS</span></td>
+</tr>
+<tr data-region="intl" data-rank="b" data-domain="oth" data-due="2027-10-02" data-search="ieee icc 2028  intl. conf. on communications chengdu, china (reported) communications">
+  <td class="due-date est"><span class="d">2 Oct 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE ICC 2028 <span class="rank-badge rB" title="B (good)">B</span></div><div class="conf-full">Intl. Conf. on Communications</div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">Chengdu, China (reported)</span></div></td>
+  <td><div class="page-limit">6 pages</div><div class="page-note">+1 extra @ $100</div></td>
+  <td><a class="site-link" href="https://icc2027.ieee-icc.org/" target="_blank" rel="noopener" title="https://icc2027.ieee-icc.org/">icc2027.ieee-icc.org <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="ml" data-due="2027-10-06" data-search="aistats 2028  intl. conf. on artificial intelligence and statistics tba machine learning">
+  <td class="due-date est"><span class="d">6 Oct 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">AISTATS 2028 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Intl. Conf. on Artificial Intelligence and Statistics</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Machine learning</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">+ refs/appendices</div></td>
+  <td><a class="site-link" href="https://aistats.org/" target="_blank" rel="noopener" title="https://aistats.org/">aistats.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-10-15" data-search="ieee csf 2028 fall computer security foundations symposium tba computer security">
+  <td class="due-date est"><span class="d">15 Oct 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE CSF 2028 <span class="cycle">(Fall)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Computer Security Foundations Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">excl. refs/appendices</div></td>
+  <td><a class="site-link" href="https://www.ieee-security.org/TC/CSF2027/" target="_blank" rel="noopener" title="https://www.ieee-security.org/TC/CSF2027/">ieee-security.org/…/CSF2027 <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-10-15" data-search="iacr ches / tches oct issue cryptographic hardware and embedded systems (via tches journal) tba (ches 2028) cryptography">
+  <td class="due-date est"><span class="d">15 Oct 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IACR CHES / TCHES <span class="cycle">(Oct issue)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Cryptographic Hardware and Embedded Systems (via TCHES journal)</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Cryptography</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA (CHES 2028)</span></div></td>
+  <td><div class="page-limit">Check CFP</div><div class="page-note">Quarterly TCHES deadline</div></td>
+  <td><a class="site-link" href="https://tches.iacr.org/" target="_blank" rel="noopener" title="https://tches.iacr.org/">tches.iacr.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-11"><td colspan="5">November 2027</td></tr>
+<tr data-region="tba" data-rank="b" data-domain="oth" data-due="2027-11-09" data-search="ieee/ifip noms 2028  network operations and management symposium tba network management">
+  <td class="due-date est"><span class="d">9 Nov 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE/IFIP NOMS 2028 <span class="rank-badge rB" title="ICORE 2026: B (good)">B</span></div><div class="conf-full">Network Operations and Management Symposium</div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">8 pg full / 4 pg short</div><div class="page-note">+ refs</div></td>
+  <td><a class="site-link" href="https://noms2027.ieee-noms.org/" target="_blank" rel="noopener" title="https://noms2027.ieee-noms.org/">noms2027.ieee-noms.org <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr class="tier1" data-region="us" data-rank="as" data-domain="cv" data-due="2027-11-16" data-search="cvpr 2028  conf. on computer vision and pattern recognition san antonio, tx, usa (reported) computer vision">
+  <td class="due-date est"><span class="d">16 Nov 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">CVPR 2028 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Conf. on Computer Vision and Pattern Recognition</div><div><button class="area-tag d-cv" data-domain="cv" title="Filter by this category"><i class="fa fa-eye"></i>Computer vision</button></div></td>
+  <td><div class="venue"><svg class="venue-pin usa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>San Antonio, TX, USA (reported)</span></div></td>
+  <td><div class="page-limit">8 pages</div><div class="page-note">+ unlimited refs</div></td>
+  <td><a class="site-link" href="https://cvpr.thecvf.com/" target="_blank" rel="noopener" title="https://cvpr.thecvf.com/">cvpr.thecvf.com <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="sec" data-due="2027-11-17" data-search="ieee s p 2028 cycle 2 symposium on security and privacy tba computer security">
+  <td class="due-date est"><span class="d">17 Nov 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE S&amp;P 2028 <span class="cycle">(Cycle 2)</span> <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Symposium on Security and Privacy</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">13 pg + 5 pg</div><div class="page-note">18 max (refs/appendix)</div></td>
+  <td><a class="site-link" href="https://sp2027.ieee-security.org/" target="_blank" rel="noopener" title="https://sp2027.ieee-security.org/">sp2027.ieee-security.org <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr data-region="intl" data-rank="a" data-domain="sec" data-due="2027-11-21" data-search="ieee euros p 2028  european symposium on security and privacy tba (europe) computer security">
+  <td class="due-date est"><span class="d">21 Nov 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td class="intl"><div class="conf-name">IEEE EuroS&amp;P 2028 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">European Symposium on Security and Privacy</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin intl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="intl-venue">TBA (Europe)</span></div></td>
+  <td><div class="page-limit">13 pages</div><div class="page-note">+ unlimited refs/appendix</div></td>
+  <td><a class="site-link" href="https://eurosp2027.ieee-security.org/" target="_blank" rel="noopener" title="https://eurosp2027.ieee-security.org/">eurosp2027.ieee-security.org <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="b" data-domain="oth" data-due="2027-11-30" data-search="ieee secon 2028  intl. conf. on sensing, communication, and networking tba computer networks">
+  <td class="due-date est"><span class="d">30 Nov 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE SECON 2028 <span class="rank-badge rB" title="ICORE 2026: B (good)">B</span></div><div class="conf-full">Intl. Conf. on Sensing, Communication, and Networking</div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">9 pages</div><div class="page-note">Incl. refs &amp; appendices</div></td>
+  <td><a class="site-link" href="https://secon2027.ieee-secon.org/" target="_blank" rel="noopener" title="https://secon2027.ieee-secon.org/">secon2027.ieee-secon.org <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-11-30" data-search="pets 2028 issue 3 privacy enhancing technologies symposium tba computer security">
+  <td class="due-date est"><span class="d">30 Nov 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">PETS 2028 <span class="cycle">(Issue 3)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Privacy Enhancing Technologies Symposium</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">main body, + refs/appendices</div></td>
+  <td><a class="site-link" href="https://petsymposium.org/" target="_blank" rel="noopener" title="https://petsymposium.org/">petsymposium.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr class="month-row" data-month="2027-12"><td colspan="5">December 2027</td></tr>
+<tr data-region="tba" data-rank="a" data-domain="oth" data-due="2027-12-02" data-search="ieee/ifip dsn 2028  intl. conf. on dependable systems and networks tba dependable systems">
+  <td class="due-date est"><span class="d">2 Dec 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE/IFIP DSN 2028 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">Intl. Conf. on Dependable Systems and Networks</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Dependable systems</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">11 pages</div><div class="page-note">+ refs</div></td>
+  <td><a class="site-link" href="https://dsn2027-berlin.github.io/" target="_blank" rel="noopener" title="https://dsn2027-berlin.github.io/">dsn2027-berlin.github.io <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr class="tier1" data-region="tba" data-rank="as" data-domain="ml" data-due="2027-12-07" data-search="icaps 2028  intl. conf. on automated planning and scheduling tba artificial intelligence">
+  <td class="due-date est"><span class="d">7 Dec 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ICAPS 2028 <span class="rank-badge rAs" title="ICORE 2026: A* (flagship)">A*</span></div><div class="conf-full">Intl. Conf. on Automated Planning and Scheduling</div><div><button class="area-tag d-ml" data-domain="ml" title="Filter by this category"><i class="fa fa-line-chart"></i>Artificial intelligence</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://icaps-conference.org/" target="_blank" rel="noopener" title="https://icaps-conference.org/">icaps-conference.org <i class="fa fa-external-link"></i></a></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="sec" data-due="2027-12-11" data-search="acm asiaccs 2028 cycle 2 acm asia conf. on computer and communications security tba computer security">
+  <td class="due-date est"><span class="d">11 Dec 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">ACM AsiaCCS 2028 <span class="cycle">(Cycle 2)</span> <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">ACM Asia Conf. on Computer and Communications Security</div><div><button class="area-tag d-sec" data-domain="sec" title="Filter by this category"><i class="fa fa-shield"></i>Computer security</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">12 pages</div><div class="page-note">ACM format, + refs</div></td>
+  <td><a class="site-link" href="https://asiaccs2027.cityu.edu.mo/index.html" target="_blank" rel="noopener" title="https://asiaccs2027.cityu.edu.mo/index.html">asiaccs2027.cityu.edu.mo <i class="fa fa-external-link"></i></a><span class="src-note">2027 site</span></td>
+</tr>
+<tr data-region="tba" data-rank="a" data-domain="oth" data-due="2027-12-30" data-search="ieee icme 2028  ieee intl. conf. on multimedia and expo tba multimedia">
+  <td class="due-date est"><span class="d">30 Dec 2027</span><div class="countdown"></div><div><span class="status exp"><i class="fa fa-clock-o"></i>Estimated</span></div></td>
+  <td><div class="conf-name">IEEE ICME 2028 <span class="rank-badge rA" title="ICORE 2026: A (excellent)">A</span></div><div class="conf-full">IEEE Intl. Conf. on Multimedia and Expo</div><div><button class="area-tag d-oth" data-domain="oth" title="Filter by this category"><i class="fa fa-th-large"></i>Multimedia</button></div></td>
+  <td><div class="venue"><svg class="venue-pin tba" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tba-venue">TBA</span></div></td>
+  <td><div class="page-limit">Check CFP</div></td>
+  <td><a class="site-link" href="https://opencurious.com/ai-conference-deadlines" target="_blank" rel="noopener" title="https://opencurious.com/ai-conference-deadlines">opencurious.com <i class="fa fa-external-link"></i></a><span class="src-note">tracker</span></td>
+</tr>
+
+<tr id="noMatchRow" style="display:none;"><td colspan="5">No conferences match the selected filters.</td></tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <p class="copyright" style="margin-top:22px">&copy; <span id="year">2027</span> TITANS Lab &bull; Compiled for internal planning &bull; All deadlines subject to change</p>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fa fa-arrow-up"></i></button>
+
+<script>
+(function () {
+  function parseISO(s) { var p = (s || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
+  function startOfToday() { var d = new Date(); d.setHours(0,0,0,0); return d; }
+
+  var tbodyRows = Array.prototype.slice.call(document.querySelectorAll("tbody tr"));
+  var monthRows = tbodyRows.filter(function (r) { return r.classList.contains("month-row"); });
+  var allRows = tbodyRows.filter(function (r) { return r.id !== "noMatchRow" && !r.classList.contains("month-row"); });
+  var noMatchRow = document.getElementById("noMatchRow");
+  var today = startOfToday();
+  var DAY = 86400000;
+
+  allRows.forEach(function (row) {
+    var due = parseISO(row.getAttribute("data-due"));
+    row._due = due;
+    row._month = row.getAttribute("data-due").slice(0, 7);
+    row._known = !row.querySelector(".status.exp");
+    var cd = row.querySelector(".countdown");
+    if (!due) return;
+    var days = Math.round((due - today) / DAY);
+    if (days < 0) {
+      row.classList.add("past");
+      cd.innerHTML = '<span class="past-tag">Passed</span>';
+    } else {
+      cd.textContent = days === 0 ? "Due today" : days === 1 ? "Due tomorrow" : "in " + days + " days";
+      if (days <= 14) cd.classList.add("urgent"); else if (days <= 45) cd.classList.add("soon");
+    }
+  });
+
+  var clockEl = document.getElementById("clock");
+  function fmt() {
+    var opts = { weekday:"short", year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" };
+    try { clockEl.textContent = new Date().toLocaleString(undefined, opts); }
+    catch (e) { clockEl.textContent = new Date().toString(); }
+  }
+  fmt(); setInterval(fmt, 30000);
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var SUN  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
+  function read() { try { return localStorage.getItem("titansTheme"); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem("titansTheme", v); } catch (e) {} }
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    themeBtn.innerHTML = (theme === "dark") ? SUN + "<span>Light</span>" : MOON + "<span>Dark</span>";
+  }
+  apply(read() || "light");
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next); save(next);
+  });
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = Math.max(2027, new Date().getFullYear());
+
+  /* ---------- filters ---------- */
+  var F = { region: "all", tier: [], domain: "all", status: "all", q: "" };
+  var countNote = document.getElementById("countNote");
+  var resetBtn = document.getElementById("resetBtn");
+  var hint = document.getElementById("hint");
+  var searchEl = document.getElementById("search");
+
+  function tierOk(r) {
+    return !F.tier.length || F.tier.indexOf(r.getAttribute("data-rank")) !== -1;
+  }
+  function applyFilters() {
+    var n = 0, months = {}, terms = F.q.toLowerCase().split(/\s+/).filter(Boolean);
+    allRows.forEach(function (row) {
+      var s = row.getAttribute("data-search");
+      var ok = (F.region === "all" || row.getAttribute("data-region") === F.region) &&
+               tierOk(row) &&
+               (F.domain === "all" || row.getAttribute("data-domain") === F.domain) &&
+               (F.status === "all" || row._known) &&
+               terms.every(function (t) { return s.indexOf(t) !== -1; });
+      row.classList.toggle("filtered-out", !ok);
+      if (ok) { n++; months[row._month] = true; }
+    });
+    monthRows.forEach(function (m) { m.classList.toggle("empty", !months[m.getAttribute("data-month")]); });
+    noMatchRow.style.display = n ? "none" : "";
+    countNote.textContent = "Showing " + n + " of " + allRows.length + " deadlines";
+    var dirty = F.region !== "all" || F.tier.length || F.domain !== "all" || F.status !== "all" || F.q;
+    resetBtn.classList.toggle("show", !!dirty);
+    hint.textContent = "";
+    writeHash();
+  }
+  function setActive(container, sel, attr, val) {
+    container.querySelectorAll(sel).forEach(function (b) { b.classList.toggle("active", b.getAttribute(attr) === val); });
+  }
+  var segs = [
+    ["regionSeg", ".seg-btn", "data-region", "region"],
+    ["statusSeg", ".seg-btn", "data-status", "status"],
+    ["domainBar", ".chip",    "data-domain", "domain"]
+  ];
+  segs.forEach(function (s) {
+    var el = document.getElementById(s[0]);
+    el.addEventListener("click", function (e) {
+      var btn = e.target.closest(s[1]); if (!btn) return;
+      F[s[3]] = btn.getAttribute(s[2]);
+      setActive(el, s[1], s[2], F[s[3]]);
+      applyFilters();
+    });
+  });
+  var tierBoxes = Array.prototype.slice.call(document.querySelectorAll("#tierChecks input"));
+  tierBoxes.forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      F.tier = tierBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+      applyFilters();
+    });
+  });
+  function syncUI() {
+    segs.forEach(function (s) { setActive(document.getElementById(s[0]), s[1], s[2], F[s[3]]); });
+    tierBoxes.forEach(function (b) { b.checked = F.tier.indexOf(b.value) !== -1; });
+    searchEl.value = F.q;
+  }
+  /* clicking a domain tag in the table filters by it */
+  document.querySelector("tbody").addEventListener("click", function (e) {
+    var tag = e.target.closest(".area-tag"); if (!tag) return;
+    F.domain = tag.getAttribute("data-domain"); syncUI(); applyFilters();
+    document.querySelector(".filters").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  var qTimer;
+  searchEl.addEventListener("input", function () {
+    clearTimeout(qTimer); qTimer = setTimeout(function () { F.q = searchEl.value.trim(); applyFilters(); }, 120);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== searchEl) { e.preventDefault(); searchEl.focus(); }
+    else if (e.key === "Escape" && document.activeElement === searchEl) { searchEl.value = ""; F.q = ""; applyFilters(); searchEl.blur(); }
+  });
+  searchEl.addEventListener("focus", function () { document.getElementById("kbd").style.display = "none"; });
+  searchEl.addEventListener("blur",  function () { document.getElementById("kbd").style.display = searchEl.value ? "none" : ""; });
+  resetBtn.addEventListener("click", function () {
+    F = { region: "all", tier: [], domain: "all", status: "all", q: "" }; syncUI(); applyFilters();
+  });
+
+  /* filters live in the URL hash so a filtered view can be shared */
+  function writeHash() {
+    var parts = [];
+    ["region", "domain", "status"].forEach(function (k) { if (F[k] !== "all") parts.push(k + "=" + F[k]); });
+    if (F.tier.length) parts.push("tier=" + F.tier.join(","));
+    if (F.q) parts.push("q=" + encodeURIComponent(F.q));
+    var h = parts.length ? "#" + parts.join("&") : "";
+    if (location.hash !== h) { try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {} }
+  }
+  (function readHash() {
+    location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
+      var p = kv.split("="); if (p.length !== 2) return;
+      if (p[0] === "q") F.q = decodeURIComponent(p[1]);
+      else if (p[0] === "tier") F.tier = p[1].split(",").filter(function (v) { return /^(as|a|b|c|na)$/.test(v); });
+      else if (F.hasOwnProperty(p[0])) F[p[0]] = p[1];
+    });
+    syncUI();
+  })();
+
+  document.getElementById("jumpBtn").addEventListener("click", function () {
+    var t = startOfToday(), target = null;
+    for (var i = 0; i < allRows.length; i++) {
+      var row = allRows[i];
+      if (row.classList.contains("filtered-out")) continue;
+      if (row._due && row._due >= t) { target = row; break; }
+    }
+    if (!target) { hint.textContent = "No upcoming conferences match the current filters."; return; }
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    allRows.forEach(function (r) { r.classList.remove("flash"); });
+    void target.offsetWidth;
+    target.classList.add("flash");
+  });
+
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function () { toTop.classList.toggle("show", window.scrollY > 600); }, { passive: true });
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>
