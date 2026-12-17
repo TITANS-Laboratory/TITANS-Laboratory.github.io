@@ -22,11 +22,24 @@ window.GRANTS = [
     "year":   "Aug 2026 – Dec 2027",
     "amount": "25,000 USD",
     "description": "Hands-on community lab to build, attack, and harden autonomous AI agents, producing an open-source agent-security testbed and curriculum for a brand-new attack surface.",
-    // "link": {
-    //   "url": "https://agora-ieee.netlify.app/",
-    //   "display": "AGORA Project Site"
-    // }
+    "link": {
+      "url": "https://www.computer.org/press-room/2027-emerging-tech-grant-recipients",
+      "display": "Award #2026-CS-AGORA"
+    }
 },
+{
+    "title": "SoyWrap-AI: Reliable AI-Guided Design of Water-Resistant, Biodegradable Packaging Films from Soybean Hull Waste",
+    "agency": "Illinois Soybean Center (Research, Education, and Teaching Grant Program)",
+    "role":   "Principal Investigator (PI)",
+    "year":   "Jan 2027 – Dec 2027",
+    "amount": "15,000 USD",
+    "description": "Developing water-resistant, fully compostable packaging films from Illinois soybean hull waste, guided by a reliable AI design loop."
+    // "link": {
+    //   "url": "",
+    //   "display": ""
+    // }
+  },
+
   {
     "title": "SplitMind: Multimodal AI via Split Learning for Privacy-Critical Visual Intelligence",
     "agency": "NSF National Artificial Intelligence Research Resource (NAIRR) Pilot",
