@@ -28,6 +28,16 @@ window.NEWS = [
   //     { "src": "MSU_talk.jpg",     "position": "bottom", "caption": "With the audience" }
   //   ]
   // },
+
+  {
+    "date": "December 2026",
+    "headline": `TITANS Lab received a $15K Illinois Soybean Center grant for <b>SoyWrap-AI</b>, with Dr. Khalil serving as the PI.`,
+    "body": `Dr. Khalil has been awarded $15,000 as Principal Investigator by the <b>Illinois Soybean Center</b> under its Research, Education, and Teaching Grant Program for the project <b>"SoyWrap-AI: Reliable AI-Guided Design of Water-Resistant, Biodegradable Packaging Films from Soybean Hull Waste"</b>, running from January 2027 through December 2027. Illinois is the nation's top soybean producer, yet the hulls removed during processing are sold mostly as low-value livestock feed. SoyWrap-AI turns that waste stream into water-resistant, fully compostable packaging film, guided by a reliable AI design loop that learns from small batches of lab experiments, suggests the next formulations, and attaches a confidence range to every suggestion.`,
+    // "thumbnail": "soywrap.png",
+    "images": [
+      { "src": "soywrap.png", "position": "right", "caption": "" }
+    ]
+  },
   
   {
     "date": "September 2026",
