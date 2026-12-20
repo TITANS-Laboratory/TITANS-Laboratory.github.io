@@ -2519,6 +2519,14 @@ h5.section-title span { font-size: 1em; }
   gap: 22px;
   margin-top: 8px;
 }
+/* Odd number of items — center the lone card on the last row */
+@media (min-width: 768px) {
+  .press-grid > .press-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 11px);   /* half the row minus half the 22px gap */
+    justify-self: center;
+  }
+}
 .press-card {
   display: flex;
   flex-direction: column;
@@ -2648,23 +2656,30 @@ h5.section-title span { font-size: 1em; }
   background: #fff;
   border-top: 1px solid #e5eef1;
 }
-.press-strip-section .container-fluid { max-width: 1100px; }
+.press-strip-section .container-fluid { max-width: 1180px; }
 
-/* Row: 3 press cards + circular see-all arrow */
+/* Row: 5 press cards + circular see-all arrow */
 .press-strip-row {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 14px;
-  max-width: 720px;
+  max-width: 1110px;
   margin: 0 auto;
 }
 .press-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  overflow: hidden;          /* clips the cards queued off to the right */
   flex: 1;
-  max-width: 620px;
+  max-width: 1043px;
+}
+/* The full run of cards, sliding as one unit */
+.press-track {
+  display: flex;
+  gap: 14px;
+  will-change: transform;
+}
+.press-track > .press-card-sq {
+  flex: 0 0 calc((100% - 56px) / 5);   /* 5 across, minus the four 14px gaps */
 }
 
 /* Square-oriented press card */
@@ -2801,8 +2816,17 @@ h5.section-title span { font-size: 1em; }
   .press-strip { max-width: 100%; }
   .press-see-all { align-self: center; }
 }
+@media (max-width: 1199px) {
+  .press-track > .press-card-sq { flex-basis: calc((100% - 42px) / 4); }
+}
+@media (max-width: 991px) {
+  .press-track > .press-card-sq { flex-basis: calc((100% - 28px) / 3); }
+}
+@media (max-width: 767px) {
+  .press-track > .press-card-sq { flex-basis: calc((100% - 14px) / 2); }
+}
 @media (max-width: 480px) {
-  .press-strip { grid-template-columns: 1fr; }
+  .press-track > .press-card-sq { flex-basis: 100%; }
 }
 
 /* ============================================================
@@ -3289,4 +3313,3 @@ html, body {
     white-space: normal;
   }
 }
-

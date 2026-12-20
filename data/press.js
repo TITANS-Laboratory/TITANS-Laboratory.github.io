@@ -10,10 +10,29 @@
 
 window.PRESS = [
   {
+  "date": "December 17, 2026",
+  "title": "Dr. Khalil Receives $15,000 Illinois Soybean Center Grant to Turn Soybean Hulls into AI-Designed Food Packaging",
+  "outlet": "SIU School of Computing",
+  "thumbnail": "soywrap_ai.png",
+  "focus": "50% 20%",
+  "url": "https://soc.siu.edu/news/articles/soywrap-ai.php",
+  "tag": "Grant"
+},
+  {
+  "date": "December 2026",
+  "title": "SIU System President Dan Mahony Celebrates Innovators Recognized at the Annual Innovation and Entrepreneurship Showcase",
+  "outlet": "Daniel F. Mahony, SIU System President (LinkedIn)",
+  "thumbnail": "mousetrap.png",
+  "focus": "50% 10%",
+  "url": "https://lnkd.in/p/gzkMmPSM",
+  "tag": "Feature"
+},
+{
   "date": "November 30, 2026",
   "title": "Dr. Khalil Receives $25,000 IEEE Computer Society Grant for AI Agent Security Lab",
   "outlet": "SIU School of Computing",
   "thumbnail": "agora.png",
+  // "focus": "50% 15%",
   "url": "https://soc.siu.edu/news/articles/agora-ai-agent-security.php",
   "tag": "Grant"
   },  

@@ -168,7 +168,7 @@
     if (pressEl && window.PRESS) {
       pressEl.innerHTML = window.PRESS.map((p) => {
         const thumb = p.thumbnail
-          ? `<img src="images/presspic/${esc(p.thumbnail)}" alt="">`
+          ? `<img src="images/presspic/${esc(p.thumbnail)}" alt=""${p.focus ? ` style="object-position:${esc(p.focus)}"` : ""}>`
           : `<div class="press-thumb-placeholder"><i class="fa fa-newspaper-o"></i></div>`;
         const tag    = p.tag    ? `<span class="press-tag">${esc(p.tag)}</span>` : "";
         const outlet = p.outlet ? `<span class="press-outlet">${esc(p.outlet)}</span>` : "";
@@ -187,12 +187,15 @@
       }).join("");
     }
 
-    // Home page — recent press strip (top 3)
+    // Home page — recent press strip (3 visible, auto-rotating)
     const homePressEl = $("#home-press-list");
     if (homePressEl && window.PRESS) {
-      homePressEl.innerHTML = window.PRESS.slice(0, 3).map((p) => {
+      const PRESS_VISIBLE  = 5;      // cards on screen at once
+      const PRESS_INTERVAL = 3000;   // ms a card rests before the next slide
+      const PRESS_SLIDE    = 380;    // ms the slide animation itself takes
+      const pressCardHtml = (p) => {
         const thumb = p.thumbnail
-          ? `<img src="images/presspic/${esc(p.thumbnail)}" alt="">`
+          ? `<img src="images/presspic/${esc(p.thumbnail)}" alt=""${p.focus ? ` style="object-position:${esc(p.focus)}"` : ""}>`
           : `<div class="press-thumb-placeholder"><i class="fa fa-newspaper-o"></i></div>`;
         const tag    = p.tag    ? `<span class="press-tag">${esc(p.tag)}</span>` : "";
         const outlet = p.outlet ? `<span class="press-outlet">${esc(p.outlet)}</span>` : "";
@@ -207,7 +210,69 @@
               <h4 class="press-title">${esc(p.title || "")}</h4>
             </div>
           </a>`;
-      }).join("");
+      };
+
+      // Every card lives in one long track; the track slides left by exactly
+      // one card, then the card that just left is moved to the back of the
+      // line. Round robin: ... 6, 7, 1, 2 ... with no jump at the wrap.
+      const items = window.PRESS;
+      const track = document.createElement("div");
+      track.className = "press-track";
+      track.innerHTML = items.map(pressCardHtml).join("");
+      homePressEl.innerHTML = "";
+      homePressEl.appendChild(track);
+
+      const reduceMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (items.length > PRESS_VISIBLE && !reduceMotion) {
+        let pressTimer = null;
+        let sliding = false;
+
+        const slide = () => {
+          const first = track.firstElementChild;
+          if (!first || sliding) return;
+          sliding = true;
+
+          const styles = getComputedStyle(track);
+          const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+          const step = first.getBoundingClientRect().width + gap;
+
+          track.style.transition = `transform ${PRESS_SLIDE}ms cubic-bezier(.4, 0, .2, 1)`;
+          track.style.transform = `translateX(-${step}px)`;
+
+          const settle = () => {
+            track.removeEventListener("transitionend", settle);
+            // Snap back to zero and send the departed card to the end, both
+            // with the transition off so the swap is invisible.
+            track.style.transition = "none";
+            track.style.transform = "translateX(0)";
+            track.appendChild(first);
+            void track.offsetWidth;          // force reflow before re-arming
+            track.style.transition = "";
+            sliding = false;
+          };
+          track.addEventListener("transitionend", settle);
+        };
+
+        const startPress = () => {
+          if (!pressTimer) pressTimer = setInterval(slide, PRESS_INTERVAL);
+        };
+        const stopPress = () => {
+          clearInterval(pressTimer);
+          pressTimer = null;
+        };
+
+        startPress();
+        homePressEl.addEventListener("mouseenter", stopPress);
+        homePressEl.addEventListener("mouseleave", startPress);
+        homePressEl.addEventListener("focusin", stopPress);
+        homePressEl.addEventListener("focusout", startPress);
+        // Pause while the tab is in the background.
+        document.addEventListener("visibilitychange", () => {
+          document.hidden ? stopPress() : startPress();
+        });
+      }
     }
 
     // ---- Publication / Abstract / BibTeX modals (shared shell) ------------
