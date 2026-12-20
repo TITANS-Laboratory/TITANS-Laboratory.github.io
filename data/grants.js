@@ -1,14 +1,28 @@
 // Auto-generated data file.
 // Edit the array below to add, remove, or update grants.
 // Each entry: { title, agency, amount, role, year, description, link }
+// Optional: amount_short — short label for the narrow Award column
+//           (use when `amount` is too long, e.g. GPU-hour allocations).
 
 window.GRANTS = [
+  {
+    "title": "SoyWrap-AI: Reliable AI-Guided Design of Water-Resistant, Biodegradable Packaging Films from Soybean Hull Waste",
+    "agency": "SIU Illinois Soybean Center (Research, Education, and Teaching Grant Program)",
+    "role":   "Principal Investigator (PI)",
+    "year":   "Jan 2027 – Dec 2027",
+    "amount": "$15,000 USD",
+    "description": "Illinois is the nation's top soybean producer.",
+    "link": {
+      "url": "https://soc.siu.edu/news/articles/soywrap-ai.php",
+      "display": "SIU SoC News"
+    }
+  },
   {
     "title": "I-Corps: Translation Potential of Automated AI Reliability Evaluation Platform",
     "agency": "National Science Foundation (NSF)",
     "role":   "Principal Investigator (PI)",
     "year":   "Sep 2026 – Aug 2027",
-    "amount": "50,000 USD",         // no leading $ needed — icon does the work
+    "amount": "$50,000 USD",         // no leading $ needed — icon does the work
     "description": "Accelerating the commercialization of our deep-tech innovation.",
     "link": {
       "url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2637735",
@@ -20,33 +34,21 @@ window.GRANTS = [
     "agency": "IEEE Computer Society (Emerging Technology Grants Program)",
     "role":   "Principal Investigator (PI)",
     "year":   "Aug 2026 – Dec 2027",
-    "amount": "25,000 USD",
+    "amount": "$25,000 USD",
     "description": "Hands-on community lab to build, attack, and harden autonomous AI agents, producing an open-source agent-security testbed and curriculum for a brand-new attack surface.",
     "link": {
       "url": "https://www.computer.org/press-room/2027-emerging-tech-grant-recipients",
       "display": "Award #2026-CS-AGORA"
     }
 },
-{
-    "title": "SoyWrap-AI: Reliable AI-Guided Design of Water-Resistant, Biodegradable Packaging Films from Soybean Hull Waste",
-    "agency": "Illinois Soybean Center (Research, Education, and Teaching Grant Program)",
-    "role":   "Principal Investigator (PI)",
-    "year":   "Jan 2027 – Dec 2027",
-    "amount": "15,000 USD",
-    "description": "Developing water-resistant, fully compostable packaging films from Illinois soybean hull waste, guided by a reliable AI design loop."
-    // "link": {
-    //   "url": "",
-    //   "display": ""
-    // }
-  },
-
   {
     "title": "SplitMind: Multimodal AI via Split Learning for Privacy-Critical Visual Intelligence",
     "agency": "NSF National Artificial Intelligence Research Resource (NAIRR) Pilot",
     "role":   "Principal Investigator (PI)",
     "year":   "May 2026 – May 2027",
     "amount": "10,000 GPU-hours on NCSA Delta",
-    "type":   "resource",             // ← new — flips chip to mint + chip icon
+    "amount_short": "10,000 GPU-hrs",
+    "type":   "resource",             // flips the chip to the mint resource style
     "description": "Resource allocation on NCSA Delta supercomputer for privacy-preserving multimodal AI research.",
     "link": {
       "url": "https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260054",
@@ -58,7 +60,7 @@ window.GRANTS = [
     "agency": "NSF IUSE Program",
     "role":   "Fellow",
     "year":   "Sep 2025 – Aug 2028",
-    "amount": "5,400 USD",
+    "amount": "$5,400 USD",
     "description": "Selected as a fellow in a three-year, multi-institutional STEM education reform cohort. Participating in cross-institutional workshops, symposia, and professional development activities with faculty from partner universities and community colleges to advance evidence-based teaching practices.",
     "link": {
       "url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2439762",

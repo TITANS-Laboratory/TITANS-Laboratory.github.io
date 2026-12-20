@@ -1588,6 +1588,89 @@ pubtit {
   color: #1e4650;
 }
 .grant-chip-amount .fa { color: #1e4650; }
+/* ============================================================
+   GRANTS — compact ledger rows (replaces the stacked cards)
+   ============================================================ */
+.grant-table {
+  border-top: 1.5px solid #cfdde2;
+  margin-top: 6px;
+}
+.grant-head,
+.grant-row-main {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) 170px;
+  gap: 0 16px;
+  align-items: start;
+}
+.grant-head > :last-child { text-align: right; }
+.grant-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #5d7278;
+  padding: 9px 10px;
+  border-bottom: 1.5px solid #cfdde2;
+}
+.grant-row {
+  border-bottom: 1px solid #eef3f5;
+  border-radius: 7px;
+  transition: background .18s;
+}
+.grant-row:hover { background: #fbfdfd; }
+.grant-row-main { padding: 12px 10px; }
+.grant-row-body { min-width: 0; }
+.grant-row-title {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1d3c46;
+}
+.grant-row-meta {
+  display: block;
+  font-size: 13px;
+  color: #5d7278;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.grant-sep { color: #a9bcc2; }
+.grant-award-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #2f5a65 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.grant-award-link:hover { color: #1d3c46 !important; text-decoration: underline !important; }
+.grant-award-link .fa { font-size: 0.85em; }
+.grant-row-period {
+  font-size: 13px;
+  color: #5d7278;
+  padding-top: 3px;
+  white-space: nowrap;
+  text-align: right;
+}
+.grant-table .grant-chip {
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  justify-content: center;
+  white-space: nowrap;
+  width: max-content;
+}
+@media (max-width: 767px) {
+  .grant-head { display: none; }
+  .grant-row-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .grant-table .grant-chip { justify-self: start; }
+  .grant-row-period { text-align: left; }
+}
+
 .grant-desc {
   color: #333;
   font-size: 0.93em;
