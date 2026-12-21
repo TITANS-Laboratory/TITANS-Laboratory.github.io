@@ -55,6 +55,20 @@ window.GRANTS = [
       "display": "NAIRR Pilot #NAIRR260054"
     }
   },
+  {
+    "title": "Post-Quantum Cryptography in Distributed Ledger Technologies: Systematic Cost and Scalability Characterization",
+    "agency": "NSF ACCESS (Explore allocation)",
+    "role":   "Principal Investigator (PI)",
+    "year":   "Dec 2026 – Dec 2027",
+    "amount": "200,000 ACCESS Credits",
+    "amount_short": "200,000 credits",
+    "type":   "resource",
+    "description": "Distributed ledgers rely on ECDSA and BLS signatures that a cryptographically relevant quantum computer would break, yet the NIST post-quantum replacements carry key and signature sizes one to two orders of magnitude larger. This project characterizes what that cost means at ledger scale, where the burden falls on storage, bandwidth, and propagation rather than computation alone.",
+    "link": {
+      "url": "https://allocations.access-ci.org/current-projects?_requestNumber=CIS262928",
+      "display": "ACCESS Allocation #CIS262928"
+    }
+  },
     {
     "title": "IFLIP2 Fellowship: Innovative Flipped Learning Instructional Project",
     "agency": "NSF IUSE Program",

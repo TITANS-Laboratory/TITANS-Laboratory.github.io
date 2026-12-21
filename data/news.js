@@ -28,7 +28,16 @@ window.NEWS = [
   //     { "src": "MSU_talk.jpg",     "position": "bottom", "caption": "With the audience" }
   //   ]
   // },
-
+  {
+    "date": "December 2026",
+    "headline": `TITANS Lab awarded <b>200k ACCESS Credits</b> to study post-quantum cryptography in distributed ledgers, with Dr. Khalil as PI.`,
+    "body": `Dr. Khalil has received an <b>NSF ACCESS</b> Explore allocation of <b>200,000 ACCESS Credits</b> as Principal Investigator for the project <b>"Post-Quantum Cryptography in Distributed Ledger Technologies: Systematic Cost and Scalability Characterization"</b>, running from December 2026 through December 2027. Distributed ledgers rely on ECDSA and BLS signatures that a cryptographically relevant quantum computer would break, yet the NIST post-quantum replacements carry key and signature sizes one to two orders of magnitude larger. In a ledger, that cost is not confined to computation: it lands on storage, bandwidth, and block propagation. The project will systematically characterize those costs and the resulting scalability limits. Allocation <a href="https://allocations.access-ci.org/current-projects?_requestNumber=CIS262928" target="_blank" rel="noopener">#CIS262928</a>.`,
+  "thumbnail": "ACCESS-logo.png",
+    "images": [
+      { "src": "ACCESS-logo.png", "position": "left",  "caption": "" }
+    
+    ]
+  },
   {
     "date": "December 2026",
     "headline": `TITANS Lab received a $15K Illinois Soybean Center grant for <b>SoyWrap-AI</b>, with Dr. Khalil serving as the PI.`,
@@ -44,7 +53,8 @@ window.NEWS = [
     "headline": `TITANS Lab selected to lead a presentation panel at the <a href="https://iin.uillinois.edu/conference/" target="_blank" rel="noopener">Illinois Innovation Network (IIN) Conference 2026</a>.`,
     "body": `Following a competitive review of panel proposals by the IIN program committee, the TITANS Lab has been selected to lead a presentation panel titled <b>"Trustworthy AI in Practice: Emerging Threats and Privacy-Preserving Solutions for Illinois Healthcare and High-Stakes Systems"</b> at the <a href="https://iin.uillinois.edu/conference/" target="_blank" rel="noopener">2026 Illinois Innovation Network Conference: Powering Illinois' Future Together</a>, hosted at Southern Illinois University Edwardsville on October 22–23, 2026. The panel, led by Dr. Khalil with PhD students Abdullahil Kafi and Md Khalid Syfullah, will address emerging adversarial threats against retrieval-augmented generation (RAG) systems deployed in clinical, legal, and financial decision-support settings, alongside privacy-preserving split learning frameworks that enable equitable participation in medical AI development for smaller healthcare providers across Illinois. The session aligns with the conference's focus on advancements in biotechnologies and socially conscious innovation.`,
     "images": [
-      { "src": "INN_conference26.png",  "position": "left",  "caption": "" }
+      { "src": "IIN_panel.jpeg",  "position": "left",  "caption": "" },
+      { "src": "INN_conference26.png", "position": "full", "width": "65%","caption": "" }
     ]
   },  
   {
