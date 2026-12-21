@@ -528,7 +528,9 @@ if (grantsEl && window.GRANTS) {
         p.paper_url || (p.doi ? `https://doi.org/${p.doi}` : (p.link && p.link.url) || "");
 
       themesEl.innerHTML = window.RESEARCH_THEMES.map((t) => {
-        const imgs = t.images || (t.image ? [t.image] : []);
+        const imgs = (t.images && t.images.length)
+          ? t.images
+          : (t.image ? [t.image] : []);
         const before = imgs.filter((i) => ["top", "left", "right"].includes(i.position || "top"));
         const after  = imgs.filter((i) => ["bottom", "full"].includes(i.position));
         const body = (t.paragraphs || []).map((p) => `<p>${fixPaths(p)}</p>`).join("");
