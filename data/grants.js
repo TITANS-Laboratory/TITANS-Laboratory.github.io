@@ -7,7 +7,7 @@
 window.GRANTS = [
   {
     "title": "SoyWrap-AI: Reliable AI-Guided Design of Water-Resistant, Biodegradable Packaging Films from Soybean Hull Waste",
-    "agency": "SIU Illinois Soybean Center (Research, Education, and Teaching Grant Program)",
+    "agency": "Illinois Soybean Center (Research, Education, and Teaching Grant Program)",
     "role":   "Principal Investigator (PI)",
     "year":   "Jan 2027 – Dec 2027",
     "amount": "$15,000 USD",
