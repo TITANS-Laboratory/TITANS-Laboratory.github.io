@@ -515,20 +515,59 @@ if (grantsEl && window.GRANTS) {
                   <img src="images/researchpic/${esc(img.src)}" alt="">${cap}
                 </figure>`;
       };
+      // Papers backing a theme, pulled from PUBLIST by category so the two
+      // lists can never drift apart.
+      const themePubs = (cat) => {
+        if (!cat || !window.PUBLIST) return [];
+        return window.PUBLIST
+          .filter((p) => p.category === cat && p.published === 1)
+          .sort((a, b) => (b.year || 0) - (a.year || 0));
+      };
+      const RELATED_MAX = 6;
+      const pubHref = (p) =>
+        p.paper_url || (p.doi ? `https://doi.org/${p.doi}` : (p.link && p.link.url) || "");
+
       themesEl.innerHTML = window.RESEARCH_THEMES.map((t) => {
         const imgs = t.images || (t.image ? [t.image] : []);
         const before = imgs.filter((i) => ["top", "left", "right"].includes(i.position || "top"));
         const after  = imgs.filter((i) => ["bottom", "full"].includes(i.position));
         const body = (t.paragraphs || []).map((p) => `<p>${fixPaths(p)}</p>`).join("");
+
+        const pubs  = themePubs(t.pub_category);
+        const count = pubs.length
+          ? `<span class="theme-count">${pubs.length} paper${pubs.length > 1 ? "s" : ""}</span>`
+          : "";
+        const related = pubs.length
+          ? `<div class="theme-related">
+               <span class="theme-related-label">Related work</span>
+               ${pubs.slice(0, RELATED_MAX).map((p) => {
+                 // Papers with a short name before a colon use it; the rest are
+                 // clipped at a word boundary so one title can't own the row.
+                 let short = String(p.title).split(":")[0];
+                 if (short.length > 38) short = short.slice(0, 38).replace(/\s+\S*$/, "") + "…";
+                 const name  = esc(short);
+                 const venue = p.short_venue ? `<span>${esc(p.short_venue)}</span>` : "";
+                 const href  = pubHref(p);
+                 return href
+                   ? `<a class="theme-related-item" href="${esc(href)}" target="_blank" rel="noopener">${name} ${venue}</a>`
+                   : `<span class="theme-related-item">${name} ${venue}</span>`;
+               }).join("")}
+               ${pubs.length > RELATED_MAX
+                 ? `<a class="theme-related-more" href="publications.html">+${pubs.length - RELATED_MAX} more</a>`
+                 : ""}
+             </div>`
+          : "";
+
         return `
           <article class="research-theme" id="${esc(t.id)}">
-            <h3 class="theme-title">${fixPaths(t.title)}</h3>
+            <h3 class="theme-title">${fixPaths(t.title)}${count}</h3>
             <div class="theme-body">
               ${before.map(renderThemeImg).join("")}
               <div class="theme-text">${body}</div>
               <div class="theme-clear"></div>
               ${after.map(renderThemeImg).join("")}
             </div>
+            ${related}
           </article>`;
       }).join("");
     }

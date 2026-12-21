@@ -20,6 +20,8 @@
 window.RESEARCH_THEMES = [
   {
     "id": "blockchain-l2",
+
+    "pub_category": "blockchain",
     "title": "Blockchain Layer-2 Security",
     "paragraphs": [
       "Public blockchains like Ethereum offer strong security guarantees but suffer from limited scalability, motivating the rise of Layer-2 (L2) solutions such as optimistic rollups and payment channel networks. While these systems improve throughput and reduce transaction costs, they open new attack surfaces that our lab systematically investigates &mdash; including RPC-based state manipulation, arbitrage exploits in ERC-721 token transactions, Sybil attacks in shard-based systems, and fake hashed key attacks on payment channels.",
@@ -29,6 +31,8 @@ window.RESEARCH_THEMES = [
   },
   {
     "id": "trustworthy-ai",
+
+    "pub_category": "llm",
     "title": "Trustworthy AI &amp; LLM Security",
     "paragraphs": [
       "Large language models and retrieval-augmented systems increasingly power critical decision pipelines, yet their behavior can be manipulated through subtle attacks on training data, retrieval corpora, or model deployment. Our lab studies these threats and proposes robust defenses. Our work <b>RAG-Narok</b> introduces a retrieval-aware corpus poisoning attack and a source-specific refutation defense, exposing how retrieval-augmented generation can be corrupted and how it can be safeguarded.",
@@ -38,6 +42,8 @@ window.RESEARCH_THEMES = [
   },
   {
     "id": "privacy-federated",
+
+    "pub_category": "privacy",
     "title": "Privacy-Preserving &amp; Federated Learning",
     "paragraphs": [
       "A cross-cutting theme is the design of federated and split-learning systems that respect data privacy while operating across distributed, adversarial environments. Our <b>SplitMind</b> project (supported by NSF NAIRR) explores multimodal split learning for privacy-critical visual intelligence, and our work on <b>U-Shaped Split Learning</b> introduces contribution-aware weighted aggregation for visual question answering.",
@@ -47,6 +53,8 @@ window.RESEARCH_THEMES = [
   },
   {
     "id": "uav-autonomy",
+
+    "pub_category": "uav",
     "title": "AI-Enabled UAV Autonomy &amp; Security",
     "paragraphs": [
       "Autonomous UAVs face adversarial challenges from hostile defense systems and cyber intrusions. We design federated deep reinforcement learning (FedRL) and economic RL methods for resilient trajectory planning of individual UAVs and swarms &mdash; work that led to our issued patent on federated deep reinforcement learning-assisted UAV trajectory planning (US 12,566,450 B2). Related systems include <b>FeD-UP</b> and <b>REPlanner</b>.",
@@ -54,16 +62,18 @@ window.RESEARCH_THEMES = [
     ],
     "images": []
   },
-  {
-    "id": "energy-harvesting",
-    "title": "Energy Harvesting for UAVs &amp; IoT",
-    "paragraphs": [
-      "Sustainable autonomous systems require self-sufficient energy solutions. We propose RIS-assisted UAVs and cell-free massive MIMO deployments to enable RF energy harvesting for IoT devices, extending operational lifetimes for UAV and CPS deployments. Systems in this space include <b>CURe</b> and our deep-learning energy-harvesting frameworks with intelligent RIS-assisted UAV-CFmMIMO deployment."
-    ],
-    "images": []
-  },
+  // {
+  //   "id": "energy-harvesting",
+  //   "title": "Energy Harvesting for UAVs &amp; IoT",
+  //   "paragraphs": [
+  //     "Sustainable autonomous systems require self-sufficient energy solutions. We propose RIS-assisted UAVs and cell-free massive MIMO deployments to enable RF energy harvesting for IoT devices, extending operational lifetimes for UAV and CPS deployments. Systems in this space include <b>CURe</b> and our deep-learning energy-harvesting frameworks with intelligent RIS-assisted UAV-CFmMIMO deployment."
+  //   ],
+  //   "images": []
+  // },
   {
     "id": "cps-security",
+
+    "pub_category": "cps",
     "title": "Cyber-Physical Systems Security",
     "paragraphs": [
       "We investigate data-driven anomaly detection and false-data-injection attacks in CPS domains such as smart grids and digital healthcare. Our approaches combine bio-inspired optimization, deep-learning classifiers (including <b>iAttackGen</b> and <b>BIOCAD</b>), and blockchain-based auditing to provide resilience across critical infrastructure."

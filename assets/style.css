@@ -1499,9 +1499,10 @@ pubtit {
 .research-theme .section-title { margin-top: 0; }
 .theme-body { overflow: hidden; }
 .theme-body p {
-  color: #333;
-  line-height: 1.7;
-  text-align: justify;
+  color: #43595f;
+  font-size: 15px;
+  line-height: 1.68;
+  text-align: left;
   margin: 0 0 12px 0;
 }
 .theme-img {
@@ -1796,6 +1797,55 @@ pubtit {
 .theme-clear { clear: both; }
 
 /* Figures inside a theme */
+/* Paper count beside the theme title */
+.theme-count {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 9px;
+  background: #e3efe9;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2f5a65;
+  vertical-align: middle;
+}
+/* Related work: links each theme to the papers behind it */
+.theme-related {
+  clear: both;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eef3f5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 14px;
+}
+.theme-related-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #5d7278;
+}
+.theme-related-item {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2f5a65 !important;
+  text-decoration: none !important;
+}
+a.theme-related-item:hover { text-decoration: underline !important; color: #1d3c46 !important; }
+.theme-related-item span {
+  font-weight: 400;
+  color: #5d7278;
+}
+.theme-related-more {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5d7278 !important;
+  text-decoration: none !important;
+}
+.theme-related-more:hover { color: #2f5a65 !important; text-decoration: underline !important; }
+
 .theme-fig { margin: 0; padding: 0; }
 .theme-fig img {
   max-width: 100%;
