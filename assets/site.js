@@ -457,42 +457,51 @@ window.copyDoi = function (btn) {
     // Grants
 const grantsEl = $("#grants-list");
 if (grantsEl && window.GRANTS) {
+  const grantRow = (g) => {
+    // Short label keeps the award column narrow; falls back to the full amount.
+    const amountText = g.amount_short || g.amount || "";
+    const chipClass = g.type === "resource" ? "grant-chip-resource" : "grant-chip-amount";
+    const amount = amountText
+      ? `<span class="grant-chip ${chipClass}">${esc(amountText)}</span>` : "";
+
+    const meta = [g.agency, g.role].filter(Boolean).map(esc)
+      .join(' <span class="grant-sep">&middot;</span> ');
+
+    // Award number gets its own line under the agency.
+    const award = g.link
+      ? `<a class="grant-award-link" href="${esc(g.link.url)}" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> ${esc(g.link.display)}</a>`
+      : "";
+
+    return `
+      <div class="grant-row">
+        <div class="grant-row-main">
+          ${amount}
+          <span class="grant-row-body">
+            <span class="grant-row-title">${esc(g.title)}</span>
+            <span class="grant-row-meta">${meta}</span>
+            ${award}
+          </span>
+          <span class="grant-row-period">${esc(g.year || "")}</span>
+        </div>
+      </div>`;
+  };
+
+  // One group per section; a group with no awards renders nothing at all.
+  const grantGroup = (heading, list) => {
+    if (!list.length) return "";
+    return `
+      <div class="grant-group">
+        <h5 class="grant-subhead">${esc(heading)}</h5>
+        <div class="grant-table">${list.map(grantRow).join("")}</div>
+      </div>`;
+  };
+
+  const funded    = window.GRANTS.filter((g) => g.type !== "resource");
+  const resources = window.GRANTS.filter((g) => g.type === "resource");
+
   grantsEl.innerHTML = `
-    <div class="grant-table">
-      <div class="grant-head">
-        <span>Award</span>
-        <span>Project / Agency</span>
-        <span>Period</span>
-      </div>
-      ${window.GRANTS.map((g) => {
-        // Short label keeps the award column narrow; falls back to the full amount.
-        const amountText = g.amount_short || g.amount || "";
-        const chipClass = g.type === "resource" ? "grant-chip-resource" : "grant-chip-amount";
-        const amount = amountText
-          ? `<span class="grant-chip ${chipClass}">${esc(amountText)}</span>` : "";
-
-        const meta = [g.agency, g.role].filter(Boolean).map(esc)
-          .join(' <span class="grant-sep">&middot;</span> ');
-
-        // Award number gets its own line under the agency.
-        const award = g.link
-          ? `<a class="grant-award-link" href="${esc(g.link.url)}" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> ${esc(g.link.display)}</a>`
-          : "";
-
-        return `
-          <div class="grant-row">
-            <div class="grant-row-main">
-              ${amount}
-              <span class="grant-row-body">
-                <span class="grant-row-title">${esc(g.title)}</span>
-                <span class="grant-row-meta">${meta}</span>
-                ${award}
-              </span>
-              <span class="grant-row-period">${esc(g.year || "")}</span>
-            </div>
-          </div>`;
-      }).join("")}
-    </div>`;
+    ${grantGroup("Research Grants and Fellowships", funded)}
+    ${grantGroup("Competitive Computing & Resource Allocations", resources)}`;
 }
 
     // Research themes

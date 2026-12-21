@@ -350,45 +350,58 @@ pubtit {
 }
 .theme-strip {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 4px 0;
 }
+/* Medallion: the logo itself carries the tile, no box around it */
 .theme-chip {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 92px;
-  padding: 12px 6px;
-  background: #f9fcfb;
-  border: 1px solid #d5e4e8;
-  border-radius: 8px;
+  gap: 10px;
+  width: 110px;
+  padding: 0;
+  background: none;
+  border: 0;
   color: #2f5a65 !important;
   text-decoration: none !important;
   font-weight: 700;
-  font-size: 0.75em;
+  font-size: 12px;
   text-align: center;
-  line-height: 1.25;
-  transition: box-shadow .2s, transform .2s, border-color .2s, background .2s;
+  line-height: 1.3;
+  transition: transform .2s;
 }
-.theme-chip:hover {
-  border-color: #95D2B3;
-  background: #fff;
-  box-shadow: 0 4px 10px rgba(83,131,145,0.15);
-  transform: translateY(-2px);
-}
+.theme-chip:hover { transform: translateY(-3px); }
 .theme-chip .theme-icon {
-  width: 36px; height: 36px;
-  margin-bottom: 8px;
-  background: linear-gradient(135deg, #538391 0%, #95D2B3 100%);
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0;
+  background: #ffffff;
+  border: 1px solid #dde9e6;
   border-radius: 50%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-size: 1em;
-  box-shadow: 0 2px 6px rgba(83,131,145,0.3);
+  color: #538391;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(83, 131, 145, 0.18);
+  transition: box-shadow .2s;
+}
+.theme-chip:hover .theme-icon {
+  box-shadow: 0 8px 20px rgba(83, 131, 145, 0.28);
+}
+/* Drop a logo in by replacing the <i> with an <img> */
+.theme-chip .theme-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  box-sizing: border-box;
+  display: block;
 }
 .theme-chip span { display: block; }
 .theme-cta { margin: 16px 0 0 0; }
@@ -1591,27 +1604,27 @@ pubtit {
 /* ============================================================
    GRANTS — compact ledger rows (replaces the stacked cards)
    ============================================================ */
-.grant-table {
-  border-top: 1.5px solid #cfdde2;
-  margin-top: 6px;
+.grant-group { margin-top: 18px; }
+.grant-group + .grant-group { margin-top: 28px; }
+.grant-subhead {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #2f5a65;
 }
-.grant-head,
+.grant-table {
+  margin-top: 2px;
+  border-top: 1.5px solid #cfdde2;
+}
 .grant-row-main {
   display: grid;
   grid-template-columns: 124px minmax(0, 1fr) 170px;
   gap: 0 16px;
   align-items: start;
 }
-.grant-head > :last-child { text-align: right; }
-.grant-head {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  color: #5d7278;
-  padding: 9px 10px;
-  border-bottom: 1.5px solid #cfdde2;
-}
+
 .grant-row {
   border-bottom: 1px solid #eef3f5;
   border-radius: 7px;
@@ -1662,7 +1675,6 @@ pubtit {
   width: max-content;
 }
 @media (max-width: 767px) {
-  .grant-head { display: none; }
   .grant-row-main {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
