@@ -56,6 +56,15 @@ window.GRANTS = [
     }
   },
   {
+    "title": "What's Really in the Sky? Human and AI Perception of the Unknown",
+    "agency": "SIU University Honors Program (2027–28 theme: Putting the Universe Back into the University)",
+    "role":   "PI and Instructor",
+    "year":   "Spring 2028",
+    "amount": "5,000 USD",
+    "type":   "teaching",
+    "description": "An interdisciplinary Honors seminar selected by the Honors Advisory Council, one of 24 proposals approved from 35 submitted. The course combines cognitive psychology and AI to examine how humans and machines interpret ambiguous visual information, where each fails, and how unexplained aerial phenomena are evaluated. Open to non-majors with no programming prerequisites."
+  },
+  {
     "title": "Post-Quantum Cryptography in Distributed Ledger Technologies: Systematic Cost and Scalability Characterization",
     "agency": "NSF ACCESS (Explore allocation)",
     "role":   "Principal Investigator (PI)",

@@ -460,7 +460,10 @@ if (grantsEl && window.GRANTS) {
   const grantRow = (g) => {
     // Short label keeps the award column narrow; falls back to the full amount.
     const amountText = g.amount_short || g.amount || "";
-    const chipClass = g.type === "resource" ? "grant-chip-resource" : "grant-chip-amount";
+    const chipClass =
+      g.type === "resource" ? "grant-chip-resource"
+      : g.type === "teaching" ? "grant-chip-teaching"
+      : "grant-chip-amount";
     const amount = amountText
       ? `<span class="grant-chip ${chipClass}">${esc(amountText)}</span>` : "";
 
@@ -496,12 +499,14 @@ if (grantsEl && window.GRANTS) {
       </div>`;
   };
 
-  const funded    = window.GRANTS.filter((g) => g.type !== "resource");
+  const funded    = window.GRANTS.filter((g) => !g.type);
   const resources = window.GRANTS.filter((g) => g.type === "resource");
+  const teaching  = window.GRANTS.filter((g) => g.type === "teaching");
 
   grantsEl.innerHTML = `
     ${grantGroup("Research Grants and Fellowships", funded)}
-    ${grantGroup("Competitive Computing & Resource Allocations", resources)}`;
+    ${grantGroup("Competitive Computing & Resource Allocations", resources)}
+    ${grantGroup("Course Development & Teaching Awards", teaching)}`;
 }
 
     // Research themes

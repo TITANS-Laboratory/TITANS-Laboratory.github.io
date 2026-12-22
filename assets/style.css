@@ -3226,6 +3226,15 @@ h5.section-title span { font-size: 1em; }
   white-space: nowrap;
 }
 
+/* Teaching and course-development awards — soft slate accent */
+.grant-chip-teaching {
+  background: linear-gradient(135deg, #cfe0e6 0%, #e3eef1 100%);
+  color: #1e4650;
+  font-weight: 700;
+  border: none;
+}
+.grant-chip-teaching .fa { color: #1e4650; }
+
 /* Resource grants (GPU hours, compute credits, storage) — mint accent */
 .grant-chip-resource {
   background: linear-gradient(135deg, #95D2B3 0%, #6cb891 100%);
