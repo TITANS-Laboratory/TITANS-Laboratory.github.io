@@ -99,11 +99,11 @@ window.NEWS = [
     ],
     "body": `Dr. Khalil received the NSF National Artificial Intelligence Research Resource (NAIRR) Pilot Resource Grant as the Principal Investigator (PI) for the project <b>"SplitMind: Multimodal AI via Split Learning for Privacy-Critical Visual Intelligence"</b> (Award #<a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260054" target="_blank" rel="noopener">NAIRR260054</a>). The award provides access to 10,000 GPU-hours on the NCSA Delta GPU supercomputer to support research on privacy-preserving multimodal AI via split learning, running from May 2026 through May 2027.`
   },
-  {
-    "date": "February 2026",
-    "headline": `Dr. Khalil is selected as an IFLIP2 Fellow under the NSF IUSE initiative (Award #<a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2439762" target="_blank" rel="noopener">2439762</a>) for contributions to STEM education.`,
-    "body": `Dr. Khalil has been selected as an IFLIP2 (Innovative Flipped Learning Instructional Project) Fellow under the NSF IUSE initiative (Award #<a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2439762" target="_blank" rel="noopener">2439762</a>). The fellowship is part of a three-year, multi-institutional STEM education reform cohort under the NSF-funded project <b>"Developing STEM Education Reform Leaders through a Multidisciplinary and Cross-Institutional Community of Transformation"</b>. As a fellow, Dr. Khalil will participate in cross-institutional workshops, symposia, and professional development activities with faculty from partner universities and community colleges through August 2028.`
-  },
+  // {
+  //   "date": "February 2026",
+  //   "headline": `Dr. Khalil is selected as an IFLIP2 Fellow under the NSF IUSE initiative (Award #<a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2439762" target="_blank" rel="noopener">2439762</a>) for contributions to STEM education.`,
+  //   "body": `Dr. Khalil has been selected as an IFLIP2 (Innovative Flipped Learning Instructional Project) Fellow under the NSF IUSE initiative (Award #<a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2439762" target="_blank" rel="noopener">2439762</a>). The fellowship is part of a three-year, multi-institutional STEM education reform cohort under the NSF-funded project <b>"Developing STEM Education Reform Leaders through a Multidisciplinary and Cross-Institutional Community of Transformation"</b>. As a fellow, Dr. Khalil will participate in cross-institutional workshops, symposia, and professional development activities with faculty from partner universities and community colleges through August 2028.`
+  // },
   {
     "date": "January 2026",
     "headline": "PhD students Abdullahil Kafi and Md Khalid Syfullah joined TITANS Lab in Spring 2026. Welcome Kafi and Khalid!",
@@ -119,55 +119,60 @@ window.NEWS = [
     ]
   },
   {
-    "date": "June 2025",
-    "headline": "Dr. Khalil is invited to serve on the TPC of Special Session at IEEE ICMLA 2025.",
-    "body": "Dr. Khalil is invited to serve on the Technical Program Committee of the Special Session on Multi-modal Machine Learning (MAPLE) at IEEE ICMLA 2025."
-  },
-  {
-    "date": "January 2025",
-    "headline": "Dr. Khalil is invited to serve on the SPC of IEEE SDS 2025.",
-    "body": "Dr. Khalil is invited to serve on the Scientific Program Committee of for the 12th IEEE Swiss Conference on Data Science, taking place on June 26-27, 2025, in Zürich, Switzerland."
-  },
-  {
-    "date": "January 2025",
-    "headline": `Dr. Khalil received <a href="https://www.computer.org/volunteering/awards/scholarships/upe-student-award/upe-winners" target="_blank" rel="noopener">IEEE CS UPE 2024</a> Scholarship.`,   // short — home sidebar
-    "body": `Dr. Khalil received the <a href="https://www.computer.org/volunteering/awards/scholarships/upe-student-award/upe-winners" target="_blank" rel="noopener">Upsilon Pi Epsilon (UPE) Honor Society Scholarship 2024</a> with the IEEE Computing Sciences and the IEEE Computer Society (the largest association of computer professionals), for academic achievement and extracurricular activities related to the discipline of computing.`,
-    "thumbnail": "upe_award.jpg",
-    "images": [
-      { "src": "upe_award.jpg",  "position": "left", "width": "200px",  "caption": "" },
-    ]
-  },
-  {
-    "date": "November 2024",
-    "headline": "Dr. Khalil was awarded the Dissertation Year Fellowship from FIU University Graduate School (UGS) for Spring and Summer 2025 semesters."
-  },
-  {
-    "date": "October 2024",
-    "headline": "Dr. Khalil represented FIU at the Academy of Science, Engineering, and Medicine of Florida (ASEMFL) at the Annual Meeting 2024."
-  },
-  {
-    "date": "April 2024",
-    "headline": `Dr. Khalil was awarded the <a href="https://dasa.fiu.edu/get-involved/outstanding-student-life-awards/" target="_blank" rel="noopener">Outstanding Graduate Scholar of the Year 2024</a> by the Division of Academic & Student Affairs at FIU.`,   // short — home sidebar
-    "body": `Dr. Khalil was awarded the <a href="https://dasa.fiu.edu/get-involved/outstanding-student-life-awards/" target="_blank" rel="noopener">Outstanding Graduate Scholar of the Year 2024</a> by the Outstanding Student Life Awards organized by the Division of Academic & Student Affairs at FIU, for research contributions made in the academic year 2023–24.`,
-    "thumbnail": "outstanding_student_life.jpg",
-    "images": [
-      { "src": "outstanding_student_life.jpg",  "position": "bottom","width": "70%",  "caption": "" },
-    ]
-  },
-  {
-    "date": "November 2023",
-    "headline": "Dr. Khalil received the 2023 \"ECE Ph.D. Publication Incentive Awards\" by Department of Electrical and Computer Engineering at FIU, for the research regarding UAV-assisted Energy Harvesting of IoT devices."
-  },
-  {
-    "date": "October 2023",
-    "headline": "Dr. Khalil was awarded NSF Student Travel Grant for 11th IEEE Conference on Communications and Network Security (CNS 2023). [<a href=\"https://www.nsf.gov/awardsearch/showAward?AWD_ID=2331646\" target=\"_blank\" class=\"u-active-none u-border-none u-btn u-button-style u-hover-none u-none u-text-palette-1-base u-btn-3\">Award Abstract 2331646</a>]"
-  },
-  {
-    "date": "April 2023",
-    "headline": "Dr. Khalil was awarded Second Place (among 81 posters) in the Engineering category for the poster titled \"Data driven ANFIS-based IDS for UAV\" at the FIU GSAW Scholarly Forum 2023",   // short — home sidebar
-    "body": "Dr. Khalil was awarded Second Place (among 81 posters) in the Engineering category for the poster titled \"Data driven ANFIS-based IDS for UAV\" at the FIU GSAW Scholarly Forum 2023.",   // long — detail page only
-    "images": [
-      { "src": "UGS_Forum.jpg",  "position": "right",  "caption": "" },
-    ]
+    "date": "August 2025",
+    "headline": "TITANS Lab Established!",
+    "body": "TITANS Lab Established, with SIUC VCR, ECTM and SoC Startup funds."
   }
+  // {
+  //   "date": "June 2025",
+  //   "headline": "Dr. Khalil is invited to serve on the TPC of Special Session at IEEE ICMLA 2025.",
+  //   "body": "Dr. Khalil is invited to serve on the Technical Program Committee of the Special Session on Multi-modal Machine Learning (MAPLE) at IEEE ICMLA 2025."
+  // },
+  // {
+  //   "date": "January 2025",
+  //   "headline": "Dr. Khalil is invited to serve on the SPC of IEEE SDS 2025.",
+  //   "body": "Dr. Khalil is invited to serve on the Scientific Program Committee of for the 12th IEEE Swiss Conference on Data Science, taking place on June 26-27, 2025, in Zürich, Switzerland."
+  // },
+  // {
+  //   "date": "January 2025",
+  //   "headline": `Dr. Khalil received <a href="https://www.computer.org/volunteering/awards/scholarships/upe-student-award/upe-winners" target="_blank" rel="noopener">IEEE CS UPE 2024</a> Scholarship.`,   // short — home sidebar
+  //   "body": `Dr. Khalil received the <a href="https://www.computer.org/volunteering/awards/scholarships/upe-student-award/upe-winners" target="_blank" rel="noopener">Upsilon Pi Epsilon (UPE) Honor Society Scholarship 2024</a> with the IEEE Computing Sciences and the IEEE Computer Society (the largest association of computer professionals), for academic achievement and extracurricular activities related to the discipline of computing.`,
+  //   "thumbnail": "upe_award.jpg",
+  //   "images": [
+  //     { "src": "upe_award.jpg",  "position": "left", "width": "200px",  "caption": "" },
+  //   ]
+  // },
+  // {
+  //   "date": "November 2024",
+  //   "headline": "Dr. Khalil was awarded the Dissertation Year Fellowship from FIU University Graduate School (UGS) for Spring and Summer 2025 semesters."
+  // },
+  // {
+  //   "date": "October 2024",
+  //   "headline": "Dr. Khalil represented FIU at the Academy of Science, Engineering, and Medicine of Florida (ASEMFL) at the Annual Meeting 2024."
+  // },
+  // {
+  //   "date": "April 2024",
+  //   "headline": `Dr. Khalil was awarded the <a href="https://dasa.fiu.edu/get-involved/outstanding-student-life-awards/" target="_blank" rel="noopener">Outstanding Graduate Scholar of the Year 2024</a> by the Division of Academic & Student Affairs at FIU.`,   // short — home sidebar
+  //   "body": `Dr. Khalil was awarded the <a href="https://dasa.fiu.edu/get-involved/outstanding-student-life-awards/" target="_blank" rel="noopener">Outstanding Graduate Scholar of the Year 2024</a> by the Outstanding Student Life Awards organized by the Division of Academic & Student Affairs at FIU, for research contributions made in the academic year 2023–24.`,
+  //   "thumbnail": "outstanding_student_life.jpg",
+  //   "images": [
+  //     { "src": "outstanding_student_life.jpg",  "position": "bottom","width": "70%",  "caption": "" },
+  //   ]
+  // },
+  // {
+  //   "date": "November 2023",
+  //   "headline": "Dr. Khalil received the 2023 \"ECE Ph.D. Publication Incentive Awards\" by Department of Electrical and Computer Engineering at FIU, for the research regarding UAV-assisted Energy Harvesting of IoT devices."
+  // },
+  // {
+  //   "date": "October 2023",
+  //   "headline": "Dr. Khalil was awarded NSF Student Travel Grant for 11th IEEE Conference on Communications and Network Security (CNS 2023). [<a href=\"https://www.nsf.gov/awardsearch/showAward?AWD_ID=2331646\" target=\"_blank\" class=\"u-active-none u-border-none u-btn u-button-style u-hover-none u-none u-text-palette-1-base u-btn-3\">Award Abstract 2331646</a>]"
+  // },
+  // {
+  //   "date": "April 2023",
+  //   "headline": "Dr. Khalil was awarded Second Place (among 81 posters) in the Engineering category for the poster titled \"Data driven ANFIS-based IDS for UAV\" at the FIU GSAW Scholarly Forum 2023",   // short — home sidebar
+  //   "body": "Dr. Khalil was awarded Second Place (among 81 posters) in the Engineering category for the poster titled \"Data driven ANFIS-based IDS for UAV\" at the FIU GSAW Scholarly Forum 2023.",   // long — detail page only
+  //   "images": [
+  //     { "src": "UGS_Forum.jpg",  "position": "right",  "caption": "" },
+  //   ]
+  // }
 ];
