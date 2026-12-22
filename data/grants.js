@@ -55,15 +55,15 @@ window.GRANTS = [
       "display": "NAIRR Pilot #NAIRR260054"
     }
   },
-  {
-    "title": "What's Really in the Sky? Human and AI Perception of the Unknown",
-    "agency": "SIU University Honors Program (2027–28 theme: Putting the Universe Back into the University)",
-    "role":   "PI and Instructor",
-    "year":   "Spring 2028",
-    "amount": "$5,000 USD",
-    "type":   "teaching",
-    "description": "An interdisciplinary Honors seminar selected by the Honors Advisory Council, one of 24 proposals approved from 35 submitted. The course combines cognitive psychology and AI to examine how humans and machines interpret ambiguous visual information, where each fails, and how unexplained aerial phenomena are evaluated. Open to non-majors with no programming prerequisites."
-  },
+  // {
+  //   "title": "What's Really in the Sky? Human and AI Perception of the Unknown",
+  //   "agency": "SIU University Honors Program (2027–28 theme: Putting the Universe Back into the University)",
+  //   "role":   "PI and Instructor",
+  //   "year":   "Spring 2028",
+  //   "amount": "$5,000 USD",
+  //   "type":   "teaching",
+  //   "description": "An interdisciplinary Honors seminar selected by the Honors Advisory Council, one of 24 proposals approved from 35 submitted. The course combines cognitive psychology and AI to examine how humans and machines interpret ambiguous visual information, where each fails, and how unexplained aerial phenomena are evaluated. Open to non-majors with no programming prerequisites."
+  // },
   {
     "title": "Post-Quantum Cryptography in Distributed Ledger Technologies: Systematic Cost and Scalability Characterization",
     "agency": "NSF ACCESS (Explore allocation)",
@@ -78,16 +78,16 @@ window.GRANTS = [
       "display": "ACCESS Allocation #CIS262928"
     }
   },
-    {
-    "title": "IFLIP2 Fellowship: Innovative Flipped Learning Instructional Project",
-    "agency": "NSF IUSE Program",
-    "role":   "Fellow",
-    "year":   "Sep 2025 – Aug 2028",
-    "amount": "$5,400 USD",
-    "description": "Selected as a fellow in a three-year, multi-institutional STEM education reform cohort. Participating in cross-institutional workshops, symposia, and professional development activities with faculty from partner universities and community colleges to advance evidence-based teaching practices.",
-    "link": {
-      "url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2439762",
-      "display": "NSF Award #2439762"
-    }
-  }
+  //   {
+  //   "title": "IFLIP2 Fellowship: Innovative Flipped Learning Instructional Project",
+  //   "agency": "NSF IUSE Program",
+  //   "role":   "Fellow",
+  //   "year":   "Sep 2025 – Aug 2028",
+  //   "amount": "$5,400 USD",
+  //   "description": "Selected as a fellow in a three-year, multi-institutional STEM education reform cohort. Participating in cross-institutional workshops, symposia, and professional development activities with faculty from partner universities and community colleges to advance evidence-based teaching practices.",
+  //   "link": {
+  //     "url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2439762",
+  //     "display": "NSF Award #2439762"
+  //   }
+  // }
 ];

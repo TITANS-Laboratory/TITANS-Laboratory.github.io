@@ -504,7 +504,7 @@ if (grantsEl && window.GRANTS) {
   const teaching  = window.GRANTS.filter((g) => g.type === "teaching");
 
   grantsEl.innerHTML = `
-    ${grantGroup("Research Grants and Fellowships", funded)}
+    ${grantGroup("Research Grants", funded)}
     ${grantGroup("Competitive Computing & Resource Allocations", resources)}
     ${grantGroup("Course Development & Teaching Awards", teaching)}`;
 }
